@@ -1,0 +1,10 @@
+mediapipe>=0.10.14
+opencv-contrib-python>=4.8
+numpy>=1.24
+Pillow>=10.0
+matplotlib>=3.7
+mss>=9.0
+imageio-ffmpeg>=0.4.9
+pytest>=7.0
+pynput>=1.7; sys_platform == "linux"
+screeninfo>=0.8; sys_platform == "linux"

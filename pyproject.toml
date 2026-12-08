@@ -1,0 +1,26 @@
+[project]
+name = "gazemouse"
+version = "1.0.0"
+description = "Управление курсором мыши взглядом и морганием через обычную веб-камеру"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "mediapipe>=0.10.9",
+    "opencv-python>=4.8",
+    "numpy>=1.24",
+    "Pillow>=10.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+linux = ["pynput>=1.7", "screeninfo>=0.8"]
+record = ["mss>=9.0"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+gazemouse = "gazemouse.__main__:main"
+
+[tool.pytest.ini_options]
+markers = ["slow: сквозные тесты (≈1–2 мин)"]
+testpaths = ["tests"]
