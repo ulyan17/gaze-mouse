@@ -212,9 +212,10 @@ def math_docx(out: Path, tmp: Path) -> None:
     md = (ROOT / "README.md").read_text(encoding="utf-8")
     sec6 = md[md.index("## 6. Математическая модель и алгоритмы"):md.index("## 7. Архитектура")]
     sec6 = re.sub(r"\\tag\{([^}]*)\}", r"\\qquad (\1)", sec6)
+    sec6 = brp._strip_md_links(sec6).replace("## 6. ", "# 1. ").replace("### 6.", "## 1.")
+    # рисунки — после удаления ссылок, иначе ![...](...) тоже превратится в текст
     sec6 = re.sub(r'<p align="center"><img src="([^"]+)"[^>]*alt="([^"]*)"></p>', r"![\2](\1){width=15cm}", sec6)
     sec6 = sec6.replace(".svg){", ".png){")
-    sec6 = brp._strip_md_links(sec6).replace("## 6. ", "# 1. ").replace("### 6.", "## 1.")
     full = brp._strip_md_links((ROOT / "docs" / "mathematical_model_ru.md").read_text(encoding="utf-8"))
     full = re.sub(r"^# .*\n", "", full, count=1)
     full = re.sub(r"^## (\d+)\. ", lambda m: f"## 2.{m.group(1)}. ", full, flags=re.M)
