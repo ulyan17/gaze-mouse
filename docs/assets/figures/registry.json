@@ -1,0 +1,1143 @@
+[
+  {
+    "num": "01",
+    "title": "Карта ошибки позиционирования по площади экрана",
+    "group": "accuracy",
+    "purpose": "Пространственная неоднородность точности",
+    "image": "docs/assets/figures/accuracy/fig01_error_map.png",
+    "svg": "benchmarks/figures/svg/accuracy/fig01_error_map.svg",
+    "data": [
+      "benchmarks/results/studies/core/targets.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "1044 фиксаций (36 позиций × 29)",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "медиана по всем целям 35.4 px; наибольшие ошибки — (590, 445) — 49 px, (1577, 1015) — 46 px, (1824, 825) — 46 px",
+    "limits": "значения в ячейках — медианы по «испытуемым» в каждой позиции; неудачные фиксации исключены"
+  },
+  {
+    "num": "02",
+    "title": "Векторное поле систематических ошибок",
+    "group": "accuracy",
+    "purpose": "Направление и величина систематического смещения прогноза",
+    "image": "docs/assets/figures/accuracy/fig02_error_vectors.png",
+    "svg": "benchmarks/figures/svg/accuracy/fig02_error_vectors.svg",
+    "data": [
+      "benchmarks/results/studies/core/targets.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "1044 фиксаций",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "средняя длина систематического вектора 20.9 px",
+    "limits": "среднее по «испытуемым»; индивидуальные смещения разных знаков частично компенсируются"
+  },
+  {
+    "num": "03",
+    "title": "Трёхмерная поверхность пространственного распределения ошибки",
+    "group": "accuracy",
+    "purpose": "Наглядное распределение ошибки по экрану",
+    "image": "docs/assets/figures/accuracy/fig03_error_surface.png",
+    "svg": "benchmarks/figures/svg/accuracy/fig03_error_surface.svg",
+    "data": [
+      "benchmarks/results/studies/core/targets.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "36 позиций",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "поверхность — линейная интерполяция внутри выпуклой оболочки точек",
+    "limits": "вне измеренных точек значения интерполированы; экстраполяция не выполнялась"
+  },
+  {
+    "num": "04",
+    "title": "Распределение евклидовой ошибки позиционирования",
+    "group": "accuracy",
+    "purpose": "Форма распределения ошибки и хвосты",
+    "image": "docs/assets/figures/accuracy/fig04_error_hist.png",
+    "svg": "benchmarks/figures/svg/accuracy/fig04_error_hist.svg",
+    "data": [
+      "benchmarks/results/studies/core/targets.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "941 успешных фиксаций",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "медиана 35.4 px, P95 103.0 px",
+    "limits": "неудачные фиксации учтены как промахи в долях попаданий, но не в распределении"
+  },
+  {
+    "num": "05",
+    "title": "Эмпирическая функция распределения ошибки (ECDF)",
+    "group": "accuracy",
+    "purpose": "Сравнение распределений при разном числе калибровочных точек",
+    "image": "docs/assets/figures/accuracy/fig05_error_ecdf.png",
+    "svg": "benchmarks/figures/svg/accuracy/fig05_error_ecdf.svg",
+    "data": [
+      "benchmarks/results/studies/core/targets.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "по 1044–1080 фиксаций на кривую",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "кривые 9 и 16 точек близки; 5 точек — заметно хуже",
+    "limits": "неудачные фиксации — в знаменателе"
+  },
+  {
+    "num": "06",
+    "title": "Вероятность попадания в зависимости от радиуса цели",
+    "group": "accuracy",
+    "purpose": "Связь требования ТЗ (R = 60 px) с распределением ошибки",
+    "image": "docs/assets/figures/accuracy/fig06_hit_vs_radius.png",
+    "svg": "benchmarks/figures/svg/accuracy/fig06_hit_vs_radius.svg",
+    "data": [
+      "benchmarks/results/studies/core/targets.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "1044–1080 фиксаций на кривую",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "9 точек, R = 60 px: 70.6 % (95 % ДИ 59.9–80.4 %) — ниже 85 % даже на симуляторе",
+    "limits": "неудачные фиксации считаются промахами; ДИ — кластерный бутстреп по «испытуемым»"
+  },
+  {
+    "num": "07",
+    "title": "Точность в центральной и периферийной областях",
+    "group": "accuracy",
+    "purpose": "Проверка гипотезы о большей ошибке у краёв экрана",
+    "image": "docs/assets/figures/accuracy/fig07_center_periphery.png",
+    "svg": "benchmarks/figures/svg/accuracy/fig07_center_periphery.svg",
+    "data": [
+      "benchmarks/results/studies/core/targets.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "29 пар значений",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "медианы 42.2 и 32.0 px; критерий Уилкоксона p = 0.393",
+    "limits": "«центр» — центральная треть по обеим осям"
+  },
+  {
+    "num": "08",
+    "title": "Распределение горизонтальной и вертикальной составляющих",
+    "group": "accuracy",
+    "purpose": "Анизотропия ошибки",
+    "image": "docs/assets/figures/accuracy/fig08_error_components.png",
+    "svg": "benchmarks/figures/svg/accuracy/fig08_error_components.svg",
+    "data": [
+      "benchmarks/results/studies/core/targets.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "941 фиксаций",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "СКО Δx 38.5 px, Δy 34.5 px",
+    "limits": "значения за пределами ±200 px не показаны"
+  },
+  {
+    "num": "09",
+    "title": "Сравнение ошибок в девяти областях экрана",
+    "group": "accuracy",
+    "purpose": "Локализация областей с пониженной точностью",
+    "image": "docs/assets/figures/accuracy/fig09_regions9.png",
+    "svg": "benchmarks/figures/svg/accuracy/fig09_regions9.svg",
+    "data": [
+      "benchmarks/results/studies/core/targets.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "1044 фиксаций",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "лучшая область «низ-центр» 32 px, худшая «низ-право» 39 px",
+    "limits": "ДИ — бутстреп по «испытуемым»"
+  },
+  {
+    "num": "10",
+    "title": "Плотность распределения отклонений относительно центра цели",
+    "group": "accuracy",
+    "purpose": "Форма облака отклонений и доля внутри радиусов 25/60/100 px",
+    "image": "docs/assets/figures/accuracy/fig10_deviation_density.png",
+    "svg": "benchmarks/figures/svg/accuracy/fig10_deviation_density.svg",
+    "data": [
+      "benchmarks/results/studies/core/targets.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "941 фиксаций",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "облако вытянуто по горизонтали",
+    "limits": "значения за пределами ±250 px прижаты к краю"
+  },
+  {
+    "num": "11",
+    "title": "Зависимость точности от количества калибровочных точек",
+    "group": "calibration",
+    "purpose": "Выбор режима калибровки",
+    "image": "docs/assets/figures/calibration/fig11_points.png",
+    "svg": "benchmarks/figures/svg/calibration/fig11_points.svg",
+    "data": [
+      "benchmarks/results/studies/core/targets.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "1044–1080 фиксаций на режим",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "медианы 46.5 / 34.8 / 34.5 px",
+    "limits": "калибровки 5/9/16 точек выполнены у одного и того же «испытуемого» последовательно"
+  },
+  {
+    "num": "12",
+    "title": "Сравнение алгоритмов регрессии при 5, 9 и 16 точках",
+    "group": "calibration",
+    "purpose": "Выбор модели по умолчанию",
+    "image": "docs/assets/figures/calibration/fig12_families.png",
+    "svg": "benchmarks/figures/svg/calibration/fig12_families.svg",
+    "data": [
+      "benchmarks/results/studies/core/families.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "30 × 3 × 5 оценок",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "см. таблицу в README",
+    "limits": "оценка в исходной позе головы; при движениях головы — рис. 19, 26"
+  },
+  {
+    "num": "13",
+    "title": "Распределения ошибок сравниваемых моделей (violin)",
+    "group": "calibration",
+    "purpose": "Разброс между «испытуемыми» и хвосты",
+    "image": "docs/assets/figures/calibration/fig13_families_violin.png",
+    "svg": "benchmarks/figures/svg/calibration/fig13_families_violin.svg",
+    "data": [
+      "benchmarks/results/studies/core/families.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "30 значений на модель",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "наибольший межквартильный размах — RBF (61 px)",
+    "limits": "9 точек калибровки"
+  },
+  {
+    "num": "14",
+    "title": "Зависимость ошибки ridge от коэффициента регуляризации",
+    "group": "calibration",
+    "purpose": "Чувствительность к α и переобучение",
+    "image": "docs/assets/figures/calibration/fig14_ridge_alpha.png",
+    "svg": "benchmarks/figures/svg/calibration/fig14_ridge_alpha.svg",
+    "data": [
+      "benchmarks/results/studies/core/alpha.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "8 значений α × 3 режима",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "лучшее α по проверке: 5 т. — 0.01, 9 т. — 0.001, 16 т. — 0.01",
+    "limits": "полоса — 95 % ДИ медианы"
+  },
+  {
+    "num": "15",
+    "title": "Тепловая карта параметров RBF-регрессии",
+    "group": "calibration",
+    "purpose": "Область устойчивых параметров RBF",
+    "image": "docs/assets/figures/calibration/fig15_rbf_grid.png",
+    "svg": "benchmarks/figures/svg/calibration/fig15_rbf_grid.svg",
+    "data": [
+      "benchmarks/results/studies/core/rbf.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "4×7 сочетаний",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "лучшее сочетание α=0.1, γ=0.02: 33 px",
+    "limits": "9 точек калибровки"
+  },
+  {
+    "num": "16",
+    "title": "Сравнение ошибки обучения и ошибки независимой проверки",
+    "group": "calibration",
+    "purpose": "Риск переобучения при малом числе точек",
+    "image": "docs/assets/figures/calibration/fig16_train_vs_test.png",
+    "svg": "benchmarks/figures/svg/calibration/fig16_train_vs_test.svg",
+    "data": [
+      "benchmarks/results/studies/core/families.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "30 × 12",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "наибольший разрыв «проверка − обучение» — RBF при 5 точках (110 px)",
+    "limits": "ошибка обучения — по калибровочным фиксациям"
+  },
+  {
+    "num": "17",
+    "title": "Влияние количества отсчётов в одной калибровочной точке",
+    "group": "calibration",
+    "purpose": "Допустимое сокращение времени сбора точки",
+    "image": "docs/assets/figures/calibration/fig17_samples_per_point.png",
+    "svg": "benchmarks/figures/svg/calibration/fig17_samples_per_point.svg",
+    "data": [
+      "benchmarks/results/studies/core/samples.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "6 уровней",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "3 отсчёта — 43 px, все (≈24) — 35 px",
+    "limits": "первые k отсчётов фиксации"
+  },
+  {
+    "num": "18",
+    "title": "Зависимость ошибки от продолжительности калибровки",
+    "group": "calibration",
+    "purpose": "Компромисс «время калибровки — точность»",
+    "image": "docs/assets/figures/calibration/fig18_duration.png",
+    "svg": "benchmarks/figures/svg/calibration/fig18_duration.svg",
+    "data": [
+      "benchmarks/results/studies/core/duration.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "30 × 6 сочетаний",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "ошибка при движениях головы без этапа → с этапом: 5 т.: 231 → 105 px; 9 т.: 193 → 80 px; 16 т.: 176 → 100 px",
+    "limits": "оценка — 16 целей при случайных позах головы"
+  },
+  {
+    "num": "19",
+    "title": "Сравнение наборов признаков A, B и C",
+    "group": "calibration",
+    "purpose": "Вклад нормализации глаза и компенсации головы",
+    "image": "docs/assets/figures/calibration/fig19_feature_sets.png",
+    "svg": "benchmarks/figures/svg/calibration/fig19_feature_sets.svg",
+    "data": [
+      "benchmarks/results/studies/core/features.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "30 × 4 × 2",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "A: 282 / 1196 px; B: 42 / 209 px; C без этапа головы: 38 / 193 px; C + этап головы: 35 / 80 px",
+    "limits": "позы: yaw ±10°, pitch ±7°, roll ±5°, x ±25 мм, z ±60 мм"
+  },
+  {
+    "num": "20",
+    "title": "Частота выбора регрессионных моделей механизмом автоматического выбора",
+    "group": "calibration",
+    "purpose": "Поведение автовыбора",
+    "image": "docs/assets/figures/calibration/fig20_selection.png",
+    "svg": "benchmarks/figures/svg/calibration/fig20_selection.svg",
+    "data": [
+      "benchmarks/results/studies/core/selection.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "88 калибровок",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "линейная 30 %, ridge 55 %, полином 2-й ст. 0 %, RBF 16 %",
+    "limits": "выбор — по перекрёстной проверке на калибровочных точках (без данных о движениях головы)"
+  },
+  {
+    "num": "21",
+    "title": "Зависимость ошибки от поворот головы yaw",
+    "group": "head_pose",
+    "purpose": "Диапазон поз, в котором компенсация эффективна",
+    "image": "docs/assets/figures/head_pose/fig21_yaw_sweep.png",
+    "svg": "benchmarks/figures/svg/head_pose/fig21_yaw_sweep.svg",
+    "data": [
+      "benchmarks/results/studies/head/conditions.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "1276 строк",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "C + этап головы: 39 px при 0° и 85 px при 20°; B при 20°: 664 px",
+    "limits": "9 оценочных целей на условие; модель обучена в исходной позе; симулятор моделирует только геометрию ориентиров"
+  },
+  {
+    "num": "22",
+    "title": "Зависимость ошибки от наклон головы pitch",
+    "group": "head_pose",
+    "purpose": "Диапазон поз, в котором компенсация эффективна",
+    "image": "docs/assets/figures/head_pose/fig22_pitch_sweep.png",
+    "svg": "benchmarks/figures/svg/head_pose/fig22_pitch_sweep.svg",
+    "data": [
+      "benchmarks/results/studies/head/conditions.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "1276 строк",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "C + этап головы: 39 px при 0° и 57 px при 15°; B при 15°: 393 px",
+    "limits": "9 оценочных целей на условие; модель обучена в исходной позе; симулятор моделирует только геометрию ориентиров"
+  },
+  {
+    "num": "23",
+    "title": "Зависимость ошибки от боковой наклон roll",
+    "group": "head_pose",
+    "purpose": "Диапазон поз, в котором компенсация эффективна",
+    "image": "docs/assets/figures/head_pose/fig23_roll_sweep.png",
+    "svg": "benchmarks/figures/svg/head_pose/fig23_roll_sweep.svg",
+    "data": [
+      "benchmarks/results/studies/head/conditions.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "1276 строк",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "C + этап головы: 35 px при 0° и 345 px при 15°; B при 15°: 165 px",
+    "limits": "9 оценочных целей на условие; модель обучена в исходной позе; симулятор моделирует только геометрию ориентиров"
+  },
+  {
+    "num": "24",
+    "title": "Тепловая карта ошибки в пространстве yaw–pitch",
+    "group": "head_pose",
+    "purpose": "Совместное влияние поворота и наклона",
+    "image": "docs/assets/figures/head_pose/fig24_yaw_pitch_heatmap.png",
+    "svg": "benchmarks/figures/svg/head_pose/fig24_yaw_pitch_heatmap.svg",
+    "data": [
+      "benchmarks/results/studies/head/conditions.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "7×7 поз × 29",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "C + этап головы: ≤ 60 px в 49.0 % ячеек сетки",
+    "limits": "9 оценочных целей на условие; модель обучена в исходной позе; симулятор моделирует только геометрию ориентиров"
+  },
+  {
+    "num": "25",
+    "title": "Трёхмерная поверхность ошибки от yaw и pitch",
+    "group": "head_pose",
+    "purpose": "Наглядная форма зависимости",
+    "image": "docs/assets/figures/head_pose/fig25_yaw_pitch_surface.png",
+    "svg": "benchmarks/figures/svg/head_pose/fig25_yaw_pitch_surface.svg",
+    "data": [
+      "benchmarks/results/studies/head/conditions.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "49 узлов × 29",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "минимум 36 px, максимум 117 px на краю диапазона",
+    "limits": "9 оценочных целей на условие; модель обучена в исходной позе; симулятор моделирует только геометрию ориентиров"
+  },
+  {
+    "num": "26",
+    "title": "Сравнение алгоритмов с компенсацией движения головы и без неё",
+    "group": "head_pose",
+    "purpose": "Главный эффект этапа движения головы",
+    "image": "docs/assets/figures/head_pose/fig26_compensation_compare.png",
+    "svg": "benchmarks/figures/svg/head_pose/fig26_compensation_compare.svg",
+    "data": [
+      "benchmarks/results/studies/head/conditions.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "9048 строк",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "A → C+этап: медиана разности -222 px, p_Холм = 1.1e-08, r = -1.00; B → C+этап: медиана разности -294 px, p_Холм = 1.1e-08, r = -1.00; C без этапа головы → C+этап: медиана разности -235 px, p_Холм = 1.1e-08, r = -1.00",
+    "limits": "9 оценочных целей на условие; модель обучена в исходной позе; симулятор моделирует только геометрию ориентиров"
+  },
+  {
+    "num": "27",
+    "title": "Зависимость ошибки от изменения расстояния до камеры",
+    "group": "head_pose",
+    "purpose": "Устойчивость к посадке ближе/дальше",
+    "image": "docs/assets/figures/head_pose/fig27_distance.png",
+    "svg": "benchmarks/figures/svg/head_pose/fig27_distance.svg",
+    "data": [
+      "benchmarks/results/studies/head/conditions.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "928 строк",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "C + этап головы: 347.5 px при 450 мм и 269.9 px при 800 мм; B: 179.1 и 155.3 px",
+    "limits": "9 оценочных целей на условие; модель обучена в исходной позе; симулятор моделирует только геометрию ориентиров"
+  },
+  {
+    "num": "28",
+    "title": "Зависимость ошибки от горизонтального и вертикального смещения головы",
+    "group": "head_pose",
+    "purpose": "Устойчивость к смещению без поворота",
+    "image": "docs/assets/figures/head_pose/fig28_shift_heatmap.png",
+    "svg": "benchmarks/figures/svg/head_pose/fig28_shift_heatmap.svg",
+    "data": [
+      "benchmarks/results/studies/head/conditions.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "5×5 × 29",
+    "n_rep": "29 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "C + этап головы: от 40 до 628 px",
+    "limits": "9 оценочных целей на условие; модель обучена в исходной позе; симулятор моделирует только геометрию ориентиров"
+  },
+  {
+    "num": "29",
+    "title": "Исходная и отфильтрованная траектории взгляда на экране",
+    "group": "filtering",
+    "purpose": "Наглядное сравнение дрожания",
+    "image": "docs/assets/figures/filtering/fig29_trajectory.png",
+    "svg": "benchmarks/figures/svg/filtering/fig29_trajectory.svg",
+    "data": [
+      "benchmarks/results/studies/filters/example.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "360 кадров",
+    "n_rep": "1 «испытуемый» (пример)",
+    "dtype": "синтетические",
+    "result": "фильтр подавляет дрожание на фиксациях; саккады сохраняются",
+    "limits": "пример одного «испытуемого»"
+  },
+  {
+    "num": "30",
+    "title": "Изменение координат X и Y во времени",
+    "group": "filtering",
+    "purpose": "Видна латентность саккады и задержка фильтра",
+    "image": "docs/assets/figures/filtering/fig30_xy_time.png",
+    "svg": "benchmarks/figures/svg/filtering/fig30_xy_time.svg",
+    "data": [
+      "benchmarks/results/studies/filters/example.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "360 кадров",
+    "n_rep": "1 «испытуемый» (пример)",
+    "dtype": "синтетические",
+    "result": "задержка складывается из латентности саккады «испытуемого» и фильтра",
+    "limits": "пример"
+  },
+  {
+    "num": "31",
+    "title": "Сравнение EMA, адаптивного EMA, One Euro и фильтра Калмана",
+    "group": "filtering",
+    "purpose": "Компромисс подавления дрожания и запаздывания",
+    "image": "docs/assets/figures/filtering/fig31_filters_compare.png",
+    "svg": "benchmarks/figures/svg/filtering/fig31_filters_compare.svg",
+    "data": [
+      "benchmarks/results/studies/filters/metrics.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "29 × 5",
+    "n_rep": "29 «испытуемых» (оценка) + 10 (подбор)",
+    "dtype": "синтетические",
+    "result": "без фильтра: 100.5 px / 366.7 мс; EMA: 39.9 px / 566.7 мс; адаптивное EMA: 74.8 px / 366.7 мс; One Euro: 38.6 px / 466.7 мс; Калман: 63.0 px / 433.3 мс",
+    "limits": "время реакции включает латентность саккады «испытуемого»"
+  },
+  {
+    "num": "32",
+    "title": "Переходная характеристика фильтров при ступенчатом перемещении взгляда",
+    "group": "filtering",
+    "purpose": "Где возникает задержка ≈ 400 мс",
+    "image": "docs/assets/figures/filtering/fig32_step_response.png",
+    "svg": "benchmarks/figures/svg/filtering/fig32_step_response.svg",
+    "data": [
+      "benchmarks/results/studies/filters/steps.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "≈39 скачков × 29",
+    "n_rep": "29 «испытуемых» (оценка) + 10 (подбор)",
+    "dtype": "синтетические",
+    "result": "истинный взгляд проходит 90 % пути через ≈ латентность саккады; остальное — фильтр и стабилизатор",
+    "limits": "медиана по скачкам каждого «испытуемого», затем по «испытуемым»"
+  },
+  {
+    "num": "38b",
+    "title": "Разложение времени реакции ≈ 400 мс на составляющие",
+    "group": "filtering",
+    "purpose": "Причина задержки ≈ 400 мс",
+    "image": "docs/assets/figures/filtering/fig38b_lag_decomposition.png",
+    "svg": "benchmarks/figures/svg/filtering/fig38b_lag_decomposition.svg",
+    "data": [
+      "benchmarks/results/studies/filters/metrics.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "29 × 6",
+    "n_rep": "29 «испытуемых» (оценка) + 10 (подбор)",
+    "dtype": "синтетические",
+    "result": "истинный взгляд 300.0 мс, прогноз 300.0 мс, по умолчанию 466.7 мс",
+    "limits": "время включает дискретность 33 мс"
+  },
+  {
+    "num": "33",
+    "title": "Частотный спектр дрожания до и после фильтрации",
+    "group": "filtering",
+    "purpose": "Какие частоты подавляет фильтр",
+    "image": "docs/assets/figures/filtering/fig33_jitter_spectrum.png",
+    "svg": "benchmarks/figures/svg/filtering/fig33_jitter_spectrum.svg",
+    "data": [
+      "benchmarks/results/studies/filters/psd.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "6 фиксаций по 6 с × 29",
+    "n_rep": "29 «испытуемых» (оценка) + 10 (подбор)",
+    "dtype": "синтетические",
+    "result": "подавляется в основном составляющая выше ≈ 1 Гц",
+    "limits": "частота кадров 30 Гц — спектр до 15 Гц"
+  },
+  {
+    "num": "34",
+    "title": "Спектральная плотность мощности сигнала",
+    "group": "filtering",
+    "purpose": "Сравнение фильтров в частотной области",
+    "image": "docs/assets/figures/filtering/fig34_psd.png",
+    "svg": "benchmarks/figures/svg/filtering/fig34_psd.svg",
+    "data": [
+      "benchmarks/results/studies/filters/psd.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "6 фиксаций × 29",
+    "n_rep": "29 «испытуемых» (оценка) + 10 (подбор)",
+    "dtype": "синтетические",
+    "result": "см. рисунок",
+    "limits": "окно Уэлча 64 отсчёта"
+  },
+  {
+    "num": "35",
+    "title": "Зависимость остаточного дрожания от параметров фильтра",
+    "group": "filtering",
+    "purpose": "Чувствительность к параметрам One Euro",
+    "image": "docs/assets/figures/filtering/fig35_oe_jitter.png",
+    "svg": "benchmarks/figures/svg/filtering/fig35_oe_jitter.svg",
+    "data": [
+      "benchmarks/results/studies/filters/metrics.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "7×6 × 29",
+    "n_rep": "29 «испытуемых» (оценка) + 10 (подбор)",
+    "dtype": "синтетические",
+    "result": "диапазон 31–90",
+    "limits": "значение по умолчанию: 0.6 Гц, β = 0.0015"
+  },
+  {
+    "num": "36",
+    "title": "Зависимость времени установления от параметров фильтра",
+    "group": "filtering",
+    "purpose": "Чувствительность к параметрам One Euro",
+    "image": "docs/assets/figures/filtering/fig36_oe_settle.png",
+    "svg": "benchmarks/figures/svg/filtering/fig36_oe_settle.svg",
+    "data": [
+      "benchmarks/results/studies/filters/metrics.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "7×6 × 29",
+    "n_rep": "29 «испытуемых» (оценка) + 10 (подбор)",
+    "dtype": "синтетические",
+    "result": "диапазон 1017–1583",
+    "limits": "значение по умолчанию: 0.6 Гц, β = 0.0015"
+  },
+  {
+    "num": "37",
+    "title": "Диаграмма Парето: дрожание и время реакции",
+    "group": "filtering",
+    "purpose": "Выбор параметров фильтра",
+    "image": "docs/assets/figures/filtering/fig37_pareto.png",
+    "svg": "benchmarks/figures/svg/filtering/fig37_pareto.svg",
+    "data": [
+      "benchmarks/results/studies/filters/metrics.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "78 конфигураций × 29",
+    "n_rep": "29 «испытуемых» (оценка) + 10 (подбор)",
+    "dtype": "синтетические",
+    "result": "параметры по умолчанию лежат близко к фронту",
+    "limits": "медианы по «испытуемым» оценки"
+  },
+  {
+    "num": "38",
+    "title": "Сравнение фильтров при различной частоте кадров",
+    "group": "filtering",
+    "purpose": "Корректность учёта реального Δt",
+    "image": "docs/assets/figures/filtering/fig38_fps.png",
+    "svg": "benchmarks/figures/svg/filtering/fig38_fps.svg",
+    "data": [
+      "benchmarks/results/studies/filters/fps.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "7 частот + 5 уровней × 29",
+    "n_rep": "29 «испытуемых» (оценка) + 10 (подбор)",
+    "dtype": "синтетические",
+    "result": "One Euro: 10 кадр/с — 700.0 мс, 60 кадр/с — 383.3 мс",
+    "limits": "20 скачков на условие"
+  },
+  {
+    "num": "38c",
+    "title": "Проверка параметров One Euro, подобранных на выделенных данных",
+    "group": "filtering",
+    "purpose": "Можно ли уменьшить время реакции без роста дрожания",
+    "image": "docs/assets/figures/filtering/fig38c_tuning_check.png",
+    "svg": "benchmarks/figures/svg/filtering/fig38c_tuning_check.svg",
+    "data": [
+      "benchmarks/results/studies/filters/metrics.csv",
+      "benchmarks/results/studies/filters/tuning.json"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "29 пар",
+    "n_rep": "29 «испытуемых» (оценка) + 10 (подбор)",
+    "dtype": "синтетические",
+    "result": "lag90 467 → 433 мс (p = 0.00049); дрожание 38.6 → 42.4 px (p = 3.7e-09)",
+    "limits": "подбор на TUNE_SEEDS, проверка на EVAL_SEEDS; параметры программы по умолчанию не изменялись"
+  },
+  {
+    "num": "39",
+    "title": "Изменение EAR левого и правого глаза во времени",
+    "group": "blink",
+    "purpose": "Вид сигнала и намеренных жестов",
+    "image": "docs/assets/figures/blink/fig39_ear_time.png",
+    "svg": "benchmarks/figures/svg/blink/fig39_ear_time.svg",
+    "data": [
+      "benchmarks/results/studies/blink/trace.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "990 кадров",
+    "n_rep": "1 «испытуемый» (пример)",
+    "dtype": "синтетические",
+    "result": "естественные моргания короче и не достигают длительности жестов",
+    "limits": "EAR вычислен по ориентирам симулятора"
+  },
+  {
+    "num": "46",
+    "title": "Временная диаграмма переходов конечного автомата",
+    "group": "blink",
+    "purpose": "Проверка логики состояний",
+    "image": "docs/assets/figures/blink/fig46_fsm_timeline.png",
+    "svg": "benchmarks/figures/svg/blink/fig46_fsm_timeline.svg",
+    "data": [
+      "benchmarks/results/studies/blink/trace.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "990 кадров",
+    "n_rep": "1 «испытуемый» (пример)",
+    "dtype": "синтетические",
+    "result": "каждый жест: CLOSING → CLOSED → OPENING → CONFIRMED/COOLDOWN",
+    "limits": "пример"
+  },
+  {
+    "num": "40",
+    "title": "Индивидуальные пороги открытия и закрытия глаз",
+    "group": "blink",
+    "purpose": "Почему единый порог EAR непригоден",
+    "image": "docs/assets/figures/blink/fig40_thresholds.png",
+    "svg": "benchmarks/figures/svg/blink/fig40_thresholds.svg",
+    "data": [
+      "benchmarks/results/studies/blink/levels.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "30",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "EAR открытого глаза от 0.226 до 0.400",
+    "limits": "разрез глаз варьируется параметрами симулятора"
+  },
+  {
+    "num": "41",
+    "title": "Распределение продолжительности естественных и намеренных морганий",
+    "group": "blink",
+    "purpose": "Разделимость естественных и намеренных морганий",
+    "image": "docs/assets/figures/blink/fig41_durations.png",
+    "svg": "benchmarks/figures/svg/blink/fig41_durations.svg",
+    "data": [
+      "benchmarks/results/studies/blink/durations.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "4509 эпизодов",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "P95 естественных — 300.0 мс",
+    "limits": "распределение естественных морганий задано симулятором (логнормальное, медиана 150 мс)"
+  },
+  {
+    "num": "42",
+    "title": "Матрица ошибок классификации жестов",
+    "group": "blink",
+    "purpose": "Какие жесты с чем путаются",
+    "image": "docs/assets/figures/blink/fig42_confusion.png",
+    "svg": "benchmarks/figures/svg/blink/fig42_confusion.svg",
+    "data": [
+      "benchmarks/results/studies/blink/confusion.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "1892 событий",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "long → left_click 100 %; extra_long → right_click 100 %; double → double_click 83 %; very_long → toggle_pause 100 %; wink_left → none 88 %; wink_right → none 86 %",
+    "limits": "«естественное/нет» — срабатывания вне окон жестов"
+  },
+  {
+    "num": "43",
+    "title": "Зависимость числа ложных срабатываний от порога длительности моргания",
+    "group": "blink",
+    "purpose": "Выбор границы естественного моргания",
+    "image": "docs/assets/figures/blink/fig43_fp_vs_threshold.png",
+    "svg": "benchmarks/figures/svg/blink/fig43_fp_vs_threshold.svg",
+    "data": [
+      "benchmarks/results/studies/blink/sweep.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "10 значений × 30 × 3 мин",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "200 мс: 0.78, 320 мс: 0.00 в 10 мин",
+    "limits": "полнота — по всем жестам схемы «моргание», включая трудные (неполное закрытие и т. п.)"
+  },
+  {
+    "num": "44",
+    "title": "Сравнение четырёх схем управления морганием",
+    "group": "blink",
+    "purpose": "Выбор схемы",
+    "image": "docs/assets/figures/blink/fig44_schemes.png",
+    "svg": "benchmarks/figures/svg/blink/fig44_schemes.svg",
+    "data": [
+      "benchmarks/results/studies/blink/schemes.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "30 × 5",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "моргание, калибр. пороги: 82.22 % / 0.0 в мин, моргание, адаптив. пороги: 97.78 % / 0.0 в мин, подмиги- вание: 78.89 % / 0.0 в мин, панель: 77.27 % / 0.0 в мин, удержание взгляда: 62.5 % / 8.49 в мин",
+    "limits": "для «удержания взгляда» отрицательный участок — просмотр экрана со сменой точки через 0.25–0.8 с"
+  },
+  {
+    "num": "45",
+    "title": "Зависимость Precision, Recall и F1 от параметров детектора",
+    "group": "blink",
+    "purpose": "Чувствительность к порогу закрытия",
+    "image": "docs/assets/figures/blink/fig45_prf_vs_threshold.png",
+    "svg": "benchmarks/figures/svg/blink/fig45_prf_vs_threshold.svg",
+    "data": [
+      "benchmarks/results/studies/blink/sweep.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "5 × 30",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "см. рисунок",
+    "limits": "порог открытия = порог закрытия + 0.2"
+  },
+  {
+    "num": "41b",
+    "title": "Неполное и асимметричное закрытие, потеря лица, ухудшение ориентиров, пропуск кадров",
+    "group": "blink",
+    "purpose": "Границы применимости детектора",
+    "image": "docs/assets/figures/blink/fig41b_hard_cases.png",
+    "svg": "benchmarks/figures/svg/blink/fig41b_hard_cases.svg",
+    "data": [
+      "benchmarks/results/studies/blink/confusion.csv",
+      "benchmarks/results/studies/blink/drops.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "6 жестов каждого вида × 30",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "long: 100 %, partial_35: 100 %, partial_55: 24 %, asymmetric: 66 %, degraded: 100 %, face_lost: 100 %",
+    "limits": "неполное/асимметричное закрытие смоделировано глубиной закрытия век"
+  },
+  {
+    "num": "47",
+    "title": "Распределение вычислительного времени между компонентами",
+    "group": "performance",
+    "purpose": "Узкие места конвейера (без MediaPipe)",
+    "image": "docs/assets/figures/performance/fig47_stages.png",
+    "svg": "benchmarks/figures/svg/performance/fig47_stages.svg",
+    "data": [
+      "benchmarks/results/studies/performance/per_frame_after.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "1800 кадров (регрессия и фильтр — 1624 кадров с открытыми глазами)",
+    "n_rep": "1 прогон",
+    "dtype": "измерение",
+    "result": "всего 1.30 мс на кадр; наибольший этап — снимок для интерфейса",
+    "limits": "MediaPipe и получение кадра с камеры не измерялись"
+  },
+  {
+    "num": "49",
+    "title": "Распределение времени обработки кадра (медиана, p90, p95, p99)",
+    "group": "performance",
+    "purpose": "Хвосты распределения задержки",
+    "image": "docs/assets/figures/performance/fig49_frame_time_hist.png",
+    "svg": "benchmarks/figures/svg/performance/fig49_frame_time_hist.svg",
+    "data": [
+      "benchmarks/results/studies/performance/per_frame_after.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "1800 кадров",
+    "n_rep": "1 прогон",
+    "dtype": "измерение",
+    "result": "p50 1.30, p99 3.24 мс",
+    "limits": "без MediaPipe"
+  },
+  {
+    "num": "55",
+    "title": "Производительность до и после оптимизации подготовки изображения",
+    "group": "performance",
+    "purpose": "Эффект замены INTER_AREA на INTER_LINEAR",
+    "image": "docs/assets/figures/performance/fig55_before_after.png",
+    "svg": "benchmarks/figures/svg/performance/fig55_before_after.svg",
+    "data": [
+      "benchmarks/results/studies/performance/resolution_before_after.json"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "600 кадров на столбец",
+    "n_rep": "1 прогон",
+    "dtype": "измерение",
+    "result": "1920×1080: 7.22 → 1.51 мс",
+    "limits": "«до» воспроизведено подменой метода интерполяции только в замере"
+  },
+  {
+    "num": "48",
+    "title": "Зависимость производительности от разрешения входного кадра",
+    "group": "performance",
+    "purpose": "Масштабирование нагрузки",
+    "image": "docs/assets/figures/performance/fig48_resolution.png",
+    "svg": "benchmarks/figures/svg/performance/fig48_resolution.svg",
+    "data": [
+      "benchmarks/results/studies/performance/resolution_before_after.json"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "600 кадров на разрешение",
+    "n_rep": "1 прогон",
+    "dtype": "измерение",
+    "result": "640x480: 1.00 мс, 1280x720: 1.33 мс, 1920x1080: 1.51 мс",
+    "limits": "без MediaPipe"
+  },
+  {
+    "num": "50",
+    "title": "Изменение FPS во времени",
+    "group": "performance",
+    "purpose": "Стабильность частоты",
+    "image": "docs/assets/figures/performance/fig50_soak_fps.png",
+    "svg": "benchmarks/figures/svg/performance/fig50_soak_fps.svg",
+    "data": [
+      "benchmarks/results/soak_20261214_162410/soak.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "120 замеров",
+    "n_rep": "1 прогон 2 ч",
+    "dtype": "измерение",
+    "result": "медиана 30.0, минимум 29.93 кадр/с",
+    "limits": "детектор — симулятор"
+  },
+  {
+    "num": "51",
+    "title": "Изменение потребления оперативной памяти",
+    "group": "performance",
+    "purpose": "Поиск утечек памяти",
+    "image": "docs/assets/figures/performance/fig51_soak_memory.png",
+    "svg": "benchmarks/figures/svg/performance/fig51_soak_memory.svg",
+    "data": [
+      "benchmarks/results/soak_20261214_162410/soak.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "120 замеров",
+    "n_rep": "2 прогона",
+    "dtype": "измерение",
+    "result": "85.1 → 86.2 МБ за 2 ч",
+    "limits": "RSS по /proc/self/statm"
+  },
+  {
+    "num": "53",
+    "title": "Результаты двухчасового испытания стабильности",
+    "group": "performance",
+    "purpose": "Отсутствие накопления задержки",
+    "image": "docs/assets/figures/performance/fig53_soak_2h.png",
+    "svg": "benchmarks/figures/svg/performance/fig53_soak_2h.svg",
+    "data": [
+      "benchmarks/results/soak_20261214_162410/soak.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "120 замеров",
+    "n_rep": "1 прогон",
+    "dtype": "измерение",
+    "result": "время обработки без тренда, возраст кадра ≈ 0.12 мс",
+    "limits": "версия конвейера коммита 8f8c279; без MediaPipe и камеры"
+  },
+  {
+    "num": "52",
+    "title": "Изменение загрузки процессора",
+    "group": "performance",
+    "purpose": "Нагрузка на ЦП",
+    "image": "docs/assets/figures/performance/fig52_cpu.png",
+    "svg": "benchmarks/figures/svg/performance/fig52_cpu.svg",
+    "data": [
+      "benchmarks/results/studies/performance/realtime_cpu.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "150 замеров",
+    "n_rep": "1 прогон",
+    "dtype": "измерение",
+    "result": "медиана 27 % одного ядра",
+    "limits": "включает отрисовку синтетического кадра; без MediaPipe"
+  },
+  {
+    "num": "54",
+    "title": "Зависимость задержки от частоты поступления кадров",
+    "group": "performance",
+    "purpose": "Нет ли накопления задержки при высокой частоте",
+    "image": "docs/assets/figures/performance/fig54_latency_vs_fps.png",
+    "svg": "benchmarks/figures/svg/performance/fig54_latency_vs_fps.svg",
+    "data": [
+      "benchmarks/results/studies/performance/latency_vs_fps.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "49 замеров",
+    "n_rep": "1 прогон на частоту",
+    "dtype": "измерение",
+    "result": "от 0.79 до 1.92 мс",
+    "limits": "сквозная задержка «глаз → курсор» не измерялась"
+  },
+  {
+    "num": "R1",
+    "title": "Устойчивость к шуму координат ориентиров",
+    "group": "robustness",
+    "purpose": "Предел работоспособности",
+    "image": "docs/assets/figures/robustness/figR1_noise.png",
+    "svg": "benchmarks/figures/svg/robustness/figR1_noise.svg",
+    "data": [
+      "benchmarks/results/studies/robustness/noise.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "6 уровней × 30",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "×0.5: калибровка 100 %, ×1: калибровка 97 %, ×1.5: калибровка 73 %, ×2: калибровка 57 %, ×3: калибровка 23 %, ×4: калибровка 10 %",
+    "limits": "ошибка и дрожание — только для успешно откалиброванных"
+  },
+  {
+    "num": "R2",
+    "title": "Устойчивость к единичным выбросам",
+    "group": "robustness",
+    "purpose": "Эффект проверки выбросов",
+    "image": "docs/assets/figures/robustness/figR2_outliers.png",
+    "svg": "benchmarks/figures/svg/robustness/figR2_outliers.svg",
+    "data": [
+      "benchmarks/results/studies/robustness/outliers.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "5 уровней × 2 × 30",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "при 10 % выбросов: 5.4 против 69.7 скачков в минуту",
+    "limits": "скачок — изменение выхода > 100 px между соседними кадрами на фиксации"
+  },
+  {
+    "num": "R3",
+    "title": "Устойчивость к потерям кадров",
+    "group": "robustness",
+    "purpose": "Работа при нестабильной камере",
+    "image": "docs/assets/figures/robustness/figR3_frame_loss.png",
+    "svg": "benchmarks/figures/svg/robustness/figR3_frame_loss.svg",
+    "data": [
+      "benchmarks/results/studies/robustness/drops.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "5 уровней × 30",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "см. рисунок",
+    "limits": "кадры теряются независимо"
+  },
+  {
+    "num": "R4",
+    "title": "Восстановление после потери отслеживания и длительного отсутствия лица",
+    "group": "robustness",
+    "purpose": "Поведение после возвращения лица",
+    "image": "docs/assets/figures/robustness/figR4_recovery.png",
+    "svg": "benchmarks/figures/svg/robustness/figR4_recovery.svg",
+    "data": [
+      "benchmarks/results/studies/robustness/absence.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "5 длительностей × 30",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "медиана 0 мс; кадров у старой цели после возвращения: 0.3",
+    "limits": "за время отсутствия взгляд переходит к новой цели; восстановление — 90 % пути от старой точки к установившемуся положению; строгий критерий 50 px чувствителен к остаточному дрожанию"
+  },
+  {
+    "num": "R5",
+    "title": "Устойчивость к калибровочным ошибкам",
+    "group": "robustness",
+    "purpose": "Влияние невнимательной калибровки",
+    "image": "docs/assets/figures/robustness/figR5_calibration_errors.png",
+    "svg": "benchmarks/figures/svg/robustness/figR5_calibration_errors.svg",
+    "data": [
+      "benchmarks/results/studies/robustness/misfix.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "4 уровней × 30",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "0: 43.7 px, 1: 44.0 px, 2: 47.1 px, 3: 47.6 px",
+    "limits": "калибровка не обнаруживает такие точки автоматически"
+  },
+  {
+    "num": "R6",
+    "title": "Устойчивость к медленному дрейфу признаков (изменение посадки)",
+    "group": "robustness",
+    "purpose": "Когда нужна повторная калибровка",
+    "image": "docs/assets/figures/robustness/figR6_drift.png",
+    "svg": "benchmarks/figures/svg/robustness/figR6_drift.svg",
+    "data": [
+      "benchmarks/results/studies/robustness/drift.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "11 замеров × 3 × 30",
+    "n_rep": "30 «испытуемых»",
+    "dtype": "синтетические",
+    "result": "через 10 мин: C + этап 141.6 px, без этапа 173.2 px, B 206.3 px",
+    "limits": "дрейф моделирует «оседание» в кресле"
+  },
+  {
+    "num": "A1",
+    "title": "Абляция: последовательное добавление компонентов",
+    "group": "ablation",
+    "purpose": "Вклад каждого компонента",
+    "image": "docs/assets/figures/ablation/figA1_sequence.png",
+    "svg": "benchmarks/figures/svg/ablation/figA1_sequence.svg",
+    "data": [
+      "benchmarks/results/studies/ablation/configs.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "7 конфигураций × 29",
+    "n_rep": "29 «испытуемых» (парно)",
+    "dtype": "синтетические",
+    "result": "A 3218.2 px; B 211.8 px; C 83.7 px; D 61.0 px; E 58.2 px; F 57.3 px; G 66.1 px",
+    "limits": "32 цели при непрерывных движениях головы; одинаковые данные для всех конфигураций"
+  },
+  {
+    "num": "A2",
+    "title": "Абляция: исключение по одному компоненту",
+    "group": "ablation",
+    "purpose": "Какие компоненты дают измеримое улучшение",
+    "image": "docs/assets/figures/ablation/figA2_leave_one_out.png",
+    "svg": "benchmarks/figures/svg/ablation/figA2_leave_one_out.svg",
+    "data": [
+      "benchmarks/results/studies/ablation/configs.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "8 конфигураций × 29 пар",
+    "n_rep": "29 «испытуемых» (парно)",
+    "dtype": "синтетические",
+    "result": "без нормализации глаза (признаки A): +622 px (p_Холм=3e-08); без признаков позы головы (B): +119 px (p_Холм=3.9e-05); без этапа движения головы: +100 px (p_Холм=2.8e-05); без регуляризации (линейная): +7 px (p_Холм=0.00019); без автоматического выбора (ridge): +0 px (p_Холм=0.0029); с EMA вместо One Euro: +0 px (p_Холм=1); без стабилизатора: -0 px (p_Холм=1); без фильтрации: +4 px (p_Холм=0.082)",
+    "limits": "критерий Уилкоксона, поправка Холма; единица — «испытуемый»"
+  },
+  {
+    "num": "A3",
+    "title": "Абляция: вычислительные затраты",
+    "group": "ablation",
+    "purpose": "Цена компонентов",
+    "image": "docs/assets/figures/ablation/figA3_cost.png",
+    "svg": "benchmarks/figures/svg/ablation/figA3_cost.svg",
+    "data": [
+      "benchmarks/results/studies/ablation/configs.csv"
+    ],
+    "script": "tools/generate_figures.py",
+    "n_obs": "15 конфигураций",
+    "n_rep": "29 «испытуемых» (парно)",
+    "dtype": "измерение и синтетические",
+    "result": "от 19 до 70 мкс на кадр",
+    "limits": "замер в Python на этой машине"
+  }
+]
