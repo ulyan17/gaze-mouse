@@ -1,0 +1,173 @@
+{
+  "study": "blink",
+  "note": "Вычислительный эксперимент. Синтетические данные",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "opencv": "5.1.0",
+    "gazemouse": "2.0.0",
+    "commit": "699746799874154c62ef41dbfa40c9599e4a9a8f",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 2,
+    "ram_mb": 8023
+  },
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+  ],
+  "quick": false,
+  "duration_s": 374.100515127182,
+  "natural_s": 180.0,
+  "gestures": {
+    "long": {
+      "n": 6,
+      "duration_s": 0.9,
+      "eyes": "both",
+      "depth": null,
+      "expected": {
+        "blink": "left_click",
+        "wink": "double_click",
+        "panel": "confirm"
+      }
+    },
+    "extra_long": {
+      "n": 6,
+      "duration_s": 2.0,
+      "eyes": "both",
+      "depth": null,
+      "expected": {
+        "blink": "right_click"
+      }
+    },
+    "double": {
+      "n": 6,
+      "duration_s": 0.42,
+      "eyes": "both",
+      "depth": null,
+      "expected": {
+        "blink": "double_click"
+      }
+    },
+    "very_long": {
+      "n": 3,
+      "duration_s": 3.6,
+      "eyes": "both",
+      "depth": null,
+      "expected": {
+        "blink": "toggle_pause",
+        "wink": "toggle_pause",
+        "panel": "toggle_pause"
+      }
+    },
+    "wink_left": {
+      "n": 6,
+      "duration_s": 0.5,
+      "eyes": "left",
+      "depth": null,
+      "expected": {
+        "wink": "left_click"
+      }
+    },
+    "wink_right": {
+      "n": 6,
+      "duration_s": 0.5,
+      "eyes": "right",
+      "depth": null,
+      "expected": {
+        "wink": "right_click"
+      }
+    },
+    "partial_35": {
+      "n": 6,
+      "duration_s": 0.9,
+      "eyes": "both",
+      "depth": [
+        0.35,
+        0.35
+      ],
+      "expected": {
+        "blink": "left_click",
+        "wink": "double_click",
+        "panel": "confirm"
+      }
+    },
+    "partial_55": {
+      "n": 6,
+      "duration_s": 0.9,
+      "eyes": "both",
+      "depth": [
+        0.55,
+        0.55
+      ],
+      "expected": {
+        "blink": "left_click",
+        "wink": "double_click",
+        "panel": "confirm"
+      }
+    },
+    "asymmetric": {
+      "n": 6,
+      "duration_s": 0.9,
+      "eyes": "both",
+      "depth": [
+        0.0,
+        0.5
+      ],
+      "expected": {
+        "blink": "left_click",
+        "wink": "double_click",
+        "panel": "confirm"
+      }
+    },
+    "face_lost": {
+      "n": 6,
+      "duration_s": 0.9,
+      "eyes": "both",
+      "depth": null,
+      "expected": {}
+    },
+    "degraded": {
+      "n": 6,
+      "duration_s": 0.9,
+      "eyes": "both",
+      "depth": null,
+      "expected": {
+        "blink": "left_click",
+        "wink": "double_click",
+        "panel": "confirm"
+      }
+    }
+  },
+  "matching": "детекция ↔ жест, если момент подтверждения ∈ [начало; конец + 1.2 с]; один к одному, по времени; остальное — ложные срабатывания / пропуски"
+}

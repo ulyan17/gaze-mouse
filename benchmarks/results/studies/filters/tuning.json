@@ -1,0 +1,18 @@
+{
+  "default": {
+    "min_cutoff": 0.6,
+    "beta": 0.0015,
+    "jitter_px": 56.50389783673431,
+    "err_median": 52.62463202276986,
+    "lag90_ms": 499.9999999976481
+  },
+  "best": {
+    "name": "oe_1.0_0.0015",
+    "min_cutoff": 1.0,
+    "beta": 0.0015,
+    "jitter_px": 61.885509312703554,
+    "err_median": 53.279122227170056,
+    "lag90_ms": 491.6666666643863
+  },
+  "rule": "минимум lag90 при jitter ≤ 1.1·default и ошибке ≤ 1.1·default (TUNE_SEEDS)"
+}
