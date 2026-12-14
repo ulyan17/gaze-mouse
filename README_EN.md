@@ -17,7 +17,7 @@
 
 **Gaze Mouse** is a Windows and Linux application that moves the mouse pointer to where the user is looking and clicks with deliberate blinks, winks or dwell. It needs only a built-in or USB webcam: MediaPipe Face Landmarker finds the face and eyes, and everything else — eye geometry, a personal regression model, filtering and a gesture state machine — runs locally, without sending images anywhere.
 
-It is intended for people who cannot use a mouse because of motor impairments, and for human–computer interaction research. It is not a medical device. The user interface is in Russian; this page is the English summary of the [Russian README](README.md), which contains the complete documentation, all 49 figures and the full mathematical model.
+It is intended for people who cannot use a mouse because of motor impairments, and for human–computer interaction research. It is not a medical device. The user interface is in Russian; this page is the English summary of the [Russian README](README.md), which contains the complete documentation, all 67 figures, all 45 screenshots, every result table and the full mathematical model.
 
 **Author** — Ulyan V. Belkin, School of Engineering, Saint Petersburg State University of Aerospace Instrumentation (SUAI/GUAP). **Project initiator** — Cognitive Research Laboratory of the GUAP School of Engineering.
 

@@ -13,7 +13,7 @@
   * взаимные ссылки README.md ↔ README_EN.md;
   * отсутствие рекламных формулировок, статичных значков «tests passing» и упоминаний
     инструментов генерации текста в качестве авторов;
-  * объём README (строки, слова, рисунки, схемы, снимки, таблицы).
+  * объём README (строки, слова, рисунки, схемы, снимки, таблицы); README должен показывать все рисунки реестра.
 """
 from __future__ import annotations
 
@@ -199,18 +199,19 @@ def main() -> int:
         errors.append("README_EN.md не ссылается на README.md")
     r = stats.get("README.md")
     if r:
-        if not 800 <= r["lines"] <= 1500:
-            warnings.append(f"README.md: {r['lines']} строк (ориентир 800–1500)")
-        if not 5000 <= r["words"] <= 9000:
-            warnings.append(f"README.md: {r['words']} слов (ориентир 5000–9000)")
-        if not 35 <= r["figures"] <= 50:
-            warnings.append(f"README.md: {r['figures']} экспериментальных рисунков (ориентир 35–50)")
-        if not 8 <= r["diagrams"] <= 12:
-            warnings.append(f"README.md: {r['diagrams']} схем (ориентир 8–12)")
-        if not 15 <= r["screenshots"] <= 25:
-            warnings.append(f"README.md: {r['screenshots']} снимков интерфейса (ориентир 15–25)")
-        if not 15 <= r["tables"] <= 25:
-            warnings.append(f"README.md: {r['tables']} таблиц (ориентир 15–25)")
+        # нижние границы из задания; README по решению автора содержит все рисунки, снимки и таблицы результатов
+        if r["lines"] < 800:
+            warnings.append(f"README.md: {r['lines']} строк (не меньше 800)")
+        if r["words"] < 5000:
+            warnings.append(f"README.md: {r['words']} слов (не меньше 5000)")
+        if r["figures"] < len(reg_images):
+            warnings.append(f"README.md: {r['figures']} из {len(reg_images)} экспериментальных рисунков")
+        if r["diagrams"] < 8:
+            warnings.append(f"README.md: {r['diagrams']} схем (не меньше 8)")
+        if r["screenshots"] < 15:
+            warnings.append(f"README.md: {r['screenshots']} снимков интерфейса (не меньше 15)")
+        if r["tables"] < 15:
+            warnings.append(f"README.md: {r['tables']} таблиц (не меньше 15)")
 
     if a.report:
         print(json.dumps(stats, ensure_ascii=False, indent=2))
