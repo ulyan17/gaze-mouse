@@ -1,7 +1,4 @@
-import json
 
-import numpy as np
-import pytest
 
 from gazemouse.config import Settings
 from gazemouse.control.backends import RecordingBackend

@@ -244,7 +244,7 @@ def main() -> int:
             next(gen)
         except StopIteration:
             return
-        except Exception as exc:  # noqa: BLE001
+        except Exception:  # noqa: BLE001
             import traceback
             traceback.print_exc()
             app.exit(1)

@@ -6,7 +6,7 @@ import pytest
 from gazemouse.config import CalibrationSettings
 from gazemouse.gaze import features as F
 from gazemouse.gaze.calibration import (CalibrationSession, FixationCollector, GazeMapper, calibration_layout,
-                                        fit_mapper, validation_layout)
+                                        validation_layout)
 from gazemouse.simulation import HeadState, SimulatedUser, offline_frames
 from gazemouse.vision.eye import measure_face
 

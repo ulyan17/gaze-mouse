@@ -30,7 +30,7 @@ import numpy as np
 
 from ..research import metrics as M
 from . import features as F
-from .models import Regressor, SelectionReport, select_model
+from .models import Regressor, select_model
 
 MIN_POINTS = {5: 4, 9: 6, 16: 10}
 

@@ -3,16 +3,15 @@
 переход между точками — по устойчивой фиксации, кнопки результатов — удержанием взгляда."""
 from __future__ import annotations
 
-import math
 import time
 
-from PySide6.QtCore import QPointF, QRectF, Qt, QTimer
-from PySide6.QtGui import QColor, QFont, QKeySequence, QPainter, QPen, QShortcut
+from PySide6.QtCore import QPointF, QRectF, Qt
+from PySide6.QtGui import QFont, QKeySequence, QPainter, QPen, QShortcut
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from ..gaze.calibration import CalibrationSession
 from ..gestures.blink_calibration import BlinkCalibration
-from .widgets import ROUTER, DwellButton, draw_gaze_cursor, draw_ring, label, pal, qcolor
+from .widgets import ROUTER, DwellButton, draw_gaze_cursor, draw_ring, label, qcolor
 
 
 class ErrorMap(QWidget):

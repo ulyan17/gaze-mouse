@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QFont, QKeySequence, QPainter, QShortcut
+from PySide6.QtGui import QFont, QKeySequence, QPainter, QShortcut
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from ..paths import research_dir
@@ -194,7 +194,6 @@ class ProtocolWindow(QWidget):
                 for x in hist[self._ep_seen:]:
                     eps.append({"kind": x.kind, "duration_ms": x.duration_ms, "cancelled": x.cancelled})
                 self._ep_seen = len(hist)
-            before = p.i
             p.update(s.t, ev, eps)
             v = p.view(s.t)
             if p.phase == "run":

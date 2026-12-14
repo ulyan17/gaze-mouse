@@ -7,8 +7,6 @@ from .. import APP_NAME
 
 
 def apply_theme(app, ui) -> None:
-    from PySide6.QtGui import QFont
-
     from .theme import stylesheet
     from .widgets import set_theme_name
 
@@ -23,7 +21,6 @@ def run(args) -> int:
     from ..control.monitors import ensure_dpi_awareness
 
     ensure_dpi_awareness()
-    from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QApplication
 
     from .controller import AppController

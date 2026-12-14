@@ -3,7 +3,6 @@ import os
 import time
 import types
 
-import numpy as np
 import pytest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")

@@ -6,7 +6,6 @@
 from __future__ import annotations
 
 import time
-from pathlib import Path
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont, QGuiApplication
@@ -14,7 +13,7 @@ from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QPlainTextEdit, QSpinBox
 
 from ...paths import exports_dir, resource_dir
 from ...textinput.keyboard_model import LAYOUT_RU, LAYOUTS, TextBuffer, TypingMetrics, WordPredictor
-from ..widgets import ROUTER, Card, DwellButton, confirm, label
+from ..widgets import ROUTER, DwellButton, confirm, label
 
 
 def load_phrases() -> list[str]:

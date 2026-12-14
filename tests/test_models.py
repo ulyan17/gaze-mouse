@@ -1,5 +1,4 @@
 import numpy as np
-import pytest
 
 from gazemouse.gaze.models import Regressor, candidates, logo_cv, select_model
 
