@@ -7,3 +7,20 @@ logs/
 *.part
 .idea/
 .vscode/
+
+# --- Gaze Mouse 2.0: персональные и экспериментальные данные не попадают в Git ---
+*.egg-info/
+build/
+dist/
+*.spec.bak
+models/*.task
+profiles/
+research_data/
+*.gazeprofile.json
+**/frames.csv
+**/events.csv
+*.mp4
+*.avi
+*.mkv
+face_*.png
+benchmarks/results/*/raw/
