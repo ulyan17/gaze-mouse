@@ -1,0 +1,57 @@
+name: Проверка
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Системные библиотеки (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb libxcb-cursor0 libxkbcommon-x11-0 libegl1 libgl1
+      - name: Зависимости
+        run: python -m pip install -r requirements-dev.txt
+      - name: Автоматические тесты
+        run: python -m pytest -q
+      - name: Самопроверка
+        run: python -m gazemouse selftest
+
+  windows-build:
+    needs: tests
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Модель MediaPipe
+        run: python -m gazemouse.setup_model
+      - name: Сборка PyInstaller
+        run: pyinstaller packaging/gazemouse.spec --noconfirm
+      - name: Проверка сборки
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist/GazeMouse/GazeMouse.exe" -ArgumentList "selftest" -Wait -PassThru
+          Get-Content "$env:APPDATA/GazeMouse/logs/selftest.json"
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GazeMouse-windows
+          path: dist/GazeMouse

@@ -1,26 +1,36 @@
 [project]
 name = "gazemouse"
-version = "1.0.0"
-description = "Управление курсором мыши взглядом и морганием через обычную веб-камеру"
+version = "2.0.0"
+description = "Gaze Mouse — управление компьютером с помощью взгляда через обычную веб-камеру"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10,<3.14"
 license = { text = "MIT" }
+authors = [{ name = "Белкин Ульян Вячеславович" }]
 dependencies = [
-    "mediapipe>=0.10.9",
-    "opencv-python>=4.8",
-    "numpy>=1.24",
-    "Pillow>=10.0",
-    "matplotlib>=3.7",
+    "mediapipe==1.4.0",
+    "opencv-contrib-python==5.1.0.95",
+    "numpy==2.5.5",
+    "PySide6-Essentials==6.12.1",
+    "PySide6-Addons==6.12.1",
+    "matplotlib==3.11.2",
+    "openpyxl==3.1.5",
 ]
 
 [project.optional-dependencies]
-linux = ["pynput>=1.7", "screeninfo>=0.8"]
-record = ["mss>=9.0"]
-dev = ["pytest>=7"]
+dev = ["pytest==9.2.0", "pyinstaller==6.22.3", "python-docx==1.2.0"]
 
 [project.scripts]
 gazemouse = "gazemouse.__main__:main"
 
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["gazemouse*"]
+
+[tool.setuptools.package-data]
+gazemouse = ["resources/*.txt"]
+
 [tool.pytest.ini_options]
-markers = ["slow: сквозные тесты (≈1–2 мин)"]
 testpaths = ["tests"]

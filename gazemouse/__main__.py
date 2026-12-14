@@ -4,6 +4,8 @@
     (без команды)  графический интерфейс
     check          проверка камеры, модели MediaPipe и управления мышью (без интерфейса)
     cameras        список доступных камер и их режимов
+    selftest       самопроверка без камеры: конвейер на синтетическом источнике и создание окон
+                   (используется для проверки сборки; результат — logs/selftest.json)
 """
 from __future__ import annotations
 
@@ -16,7 +18,7 @@ from . import __version__
 
 def _parse(argv=None) -> argparse.Namespace:
     p = argparse.ArgumentParser(prog="gazemouse", description="Gaze Mouse — управление компьютером с помощью взгляда")
-    p.add_argument("command", nargs="?", default="gui", choices=["gui", "check", "cameras"])
+    p.add_argument("command", nargs="?", default="gui", choices=["gui", "check", "cameras", "selftest"])
     p.add_argument("--camera", type=int, help="номер камеры")
     p.add_argument("--source", choices=["camera", "synthetic", "video"], default="camera",
                    help="источник кадров: камера, синтетический пользователь (без камеры) или видеофайл")
@@ -87,8 +89,57 @@ def cmd_cameras(a) -> int:
     return 0
 
 
+def cmd_selftest(a) -> int:
+    import json
+    import os
+
+    from .paths import find_model, logs_dir, resource_dir
+
+    out = {"version": __version__, "resources": (resource_dir() / "words_ru.txt").exists(),
+           "model": str(find_model() or "")}
+    try:
+        from .config import Settings
+        from .control.backends import RecordingBackend
+        from .control.monitors import Monitor, VirtualDesktop
+        from .engine import GazeEngine
+        from .simulation import SimulatedDetector, SimulatedUser, SyntheticSource
+
+        mon = Monitor("t", "t", 0, 0, 1920, 1080, 1.0, True)
+        eng = GazeEngine(Settings(), SyntheticSource(SimulatedUser(seed=1), render=True), SimulatedDetector(),
+                         RecordingBackend(), VirtualDesktop([mon]), mon).start()
+        time.sleep(3.0)
+        snap = eng.snapshot()
+        eng.stop()
+        out.update(engine_fps=round(snap.fps, 1), face=snap.face_found, latency_ms=round(snap.latency_ms, 2))
+        os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+        from PySide6.QtWidgets import QApplication
+
+        import types
+
+        from .ui.controller import AppController
+        from .ui.main_window import MainWindow
+
+        app = QApplication.instance() or QApplication([])
+        ctl = AppController(app, types.SimpleNamespace(source="synthetic", backend="recording", camera=None, video=None))
+        win = MainWindow(ctl)
+        for key, _ in win.PAGES:
+            win.show_page(key)
+        app.processEvents()
+        ctl.shutdown()
+        out["gui"] = True
+    except Exception as exc:  # noqa: BLE001
+        out["error"] = f"{exc.__class__.__name__}: {exc}"
+    ok = bool(out.get("resources") and out.get("face") and out.get("gui"))
+    out["ok"] = ok
+    (logs_dir() / "selftest.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(out, ensure_ascii=False))
+    return 0 if ok else 1
+
+
 def main(argv=None) -> int:
     a = _parse(argv)
+    if a.command == "selftest":
+        return cmd_selftest(a)
     if a.command == "check":
         return cmd_check(a)
     if a.command == "cameras":

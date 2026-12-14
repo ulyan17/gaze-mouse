@@ -36,6 +36,7 @@ class HomePage(QWidget):
             b.setMinimumHeight(96)
             row.addWidget(b, 1)
         self.b_start.clicked.connect(ctl.start_control)
+        self.b_start.setEnabled(False)
         self.b_calib.clicked.connect(lambda: win.show_page("calib"))
         self.b_demo.clicked.connect(lambda: win.show_page("demo"))
         self.b_stop.clicked.connect(lambda: ctl.stop_control("Остановлено кнопкой «Стоп»"))
