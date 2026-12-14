@@ -138,18 +138,27 @@ def filtering() -> None:
              purpose="Какие частоты подавляет фильтр", data=[path("filters", "psd.csv")], n_obs=f"6 фиксаций по 6 с × {nsub}",
              result="подавляется в основном составляющая выше ≈ 1 Гц", limits="частота кадров 30 Гц — спектр до 15 Гц", **common)
         fig, ax = plt.subplots(figsize=(7.8, 4.2))
+        hf = {}
         for name in ["raw"] + METHODS[1:]:
             rs = sel(P, name=name)
             fs = sorted({r["f"] for r in rs})
             ps = [np.nanmedian([r["psd"] for r in rs if r["f"] == f]) for f in fs]
             ax.semilogy(fs, ps, color=COLORS[name], lw=1.6, label=NAMES[name])
+            # мощность выше 2 Гц относительно сырого сигнала
+            hf[name] = float(np.sum([p_ for f_, p_ in zip(fs, ps) if f_ >= 2.0]))
+        for name in METHODS[1:]:
+            if hf.get("raw"):
+                REG.num(f"psd_hf_{name}", 100 * hf[name] / hf["raw"])
         ax.set_xlabel("частота, Гц")
         ax.set_ylabel("СПМ, px²/Гц (X + Y)")
         ax.set_title("Спектральная плотность мощности (метод Уэлча, медиана по «испытуемым»)")
         ax.legend(fontsize=8)
         save(fig, GROUP, "psd", num="34", title="Спектральная плотность мощности сигнала",
              purpose="Сравнение фильтров в частотной области", data=[path("filters", "psd.csv")],
-             n_obs=f"6 фиксаций × {nsub}", result="см. рисунок", limits="окно Уэлча 64 отсчёта", **common)
+             n_obs=f"6 фиксаций × {nsub}",
+             result="мощность дрожания выше 2 Гц относительно сырого прогноза: " + ", ".join(
+                 f"{NAMES[n]} {REG.numbers.get(f'psd_hf_{n}')} %" for n in METHODS[1:]),
+             limits="окно Уэлча 64 отсчёта", **common)
 
     # 35, 36 — One Euro: дрожание и время установления от параметров
     oe = sel(ev, group="one_euro")

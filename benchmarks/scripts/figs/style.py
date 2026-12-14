@@ -52,7 +52,7 @@ def setup() -> None:
         "axes.edgecolor": "#808080", "axes.linewidth": 0.8, "axes.grid": True, "grid.color": "#E3E3E3",
         "grid.linewidth": 0.6, "axes.axisbelow": True, "legend.frameon": False, "legend.fontsize": 9,
         "xtick.color": "#404040", "ytick.color": "#404040", "axes.titleweight": "bold",
-        "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none",
+        "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none", "svg.hashsalt": "gaze-mouse",
         "axes.prop_cycle": matplotlib.cycler(color=PALETTE),
     })
 
@@ -99,10 +99,12 @@ def save(fig, group: str, name: str, *, num: str, title: str, purpose: str, data
     d = FIG_README / group
     d.mkdir(parents=True, exist_ok=True)
     fig.savefig(d / f"{fname}.png", dpi=150, bbox_inches="tight", pad_inches=0.12)
+    # без даты создания в метаданных: повторное построение даёт те же файлы (рисунки хранятся в Git)
+    meta = {"svg": {"Date": None}, "pdf": {"CreationDate": None}, "png": None}
     for ext, sub, dpi in (("svg", "svg", None), ("pdf", "pdf", None), ("png", "png300", 300)):
         p = FIG_PUB / sub / group
         p.mkdir(parents=True, exist_ok=True)
-        fig.savefig(p / f"{fname}.{ext}", dpi=dpi, bbox_inches="tight", pad_inches=0.12)
+        fig.savefig(p / f"{fname}.{ext}", dpi=dpi, bbox_inches="tight", pad_inches=0.12, metadata=meta[ext])
     plt.close(fig)
     rel = f"docs/assets/figures/{group}/{fname}.png"
     REG.add(num=num, title=title, group=group, purpose=purpose, image=rel, svg=f"benchmarks/figures/svg/{group}/{fname}.svg",

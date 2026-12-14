@@ -209,6 +209,10 @@ def blink() -> None:
         for key, c, lab in (("precision", NAVY, "точность"), ("recall", ORANGE, "полнота"), ("f1", TEAL, "F1")):
             m_ = [np.nanmean(col([r for r in cf if r["value"] == v], key)) for v in vs]
             ax.plot(vs, np.array(m_) * 100, "-o", color=c, ms=4, label=lab)
+            for v, mv in zip(vs, m_):
+                REG.num(f"cf{int(round(v * 100))}_{key}", mv * 100)
+        for v in vs:
+            REG.num(f"cf{int(round(v * 100))}_fpn", float(np.nansum(col([r for r in cf if r["value"] == v], "fp_natural"))), 0)
         ax.axvline(0.4, color=GRAPHITE, ls=":", lw=1)
         ax.set_xlabel("порог закрытия (доля диапазона EAR)")
         ax.set_ylabel("%")
@@ -217,7 +221,9 @@ def blink() -> None:
         ax.legend()
         save(fig, G, "prf_vs_threshold", num="45", title="Зависимость Precision, Recall и F1 от параметров детектора",
              purpose="Чувствительность к порогу закрытия", data=[path("blink", "sweep.csv")], n_obs=f"{len(vs)} × {nsub}",
-             result="см. рисунок", **common, limits="порог открытия = порог закрытия + 0.2")
+             result="; ".join(f"порог {v:g}: P {REG.numbers[f'cf{int(round(v * 100))}_precision']} %, "
+                              f"R {REG.numbers[f'cf{int(round(v * 100))}_recall']} %" for v in vs),
+             **common, limits="порог открытия = порог закрытия + 0.2")
 
     # 41b — полнота по типам трудных жестов и пропуск кадров
     Cc = sel(rows("blink", "confusion"), scheme="blink")
@@ -346,6 +352,10 @@ def performance() -> None:
         ax.set_ylabel("мс на кадр")
         ax.set_title("Время обработки и разрешение кадра (MediaPipe исключён)")
         ax.legend(fontsize=7.5, ncol=2)
+        for r in res:
+            REG.num(f"res_{r}_total", R[f"{r}_after"]["total"], 2)
+            REG.num(f"res_{r}_p95", R[f"{r}_after"]["total_p95"], 2)
+            REG.num(f"res_{r}_before", R[f"{r}_before"]["total"], 2)
         save(fig, G, "resolution", num="48", title="Зависимость производительности от разрешения входного кадра",
              purpose="Масштабирование нагрузки", data=[path("performance", "resolution_before_after.json")],
              n_obs="600 кадров на разрешение", n_rep="1 прогон", dtype="измерение", note=note,
@@ -412,6 +422,8 @@ def performance() -> None:
         fig, ax = plt.subplots(figsize=(7.8, 4.0))
         age = [np.median(col(sel(lat, fps_target=f), "frame_age_ms")) for f in fps]
         proc = [np.median(col(sel(lat, fps_target=f), "proc_median_ms")) for f in fps]
+        for f, p_, a_ in zip(fps, proc, age):
+            REG.num(f"lat_fps{f:.0f}", p_ + a_, 2)
         ax.bar(range(len(fps)), proc, color=NAVY, label="обработка (медиана)")
         ax.bar(range(len(fps)), age, bottom=proc, color=LIGHTBLUE, label="возраст кадра")
         ax.set_xticks(range(len(fps)))
@@ -507,13 +519,17 @@ def robustness() -> None:
                          (axs[2], "time_in_R60", "доля времени в цели R = 60 px")):
         st = [med_ci(subj_values(sel(Dr, drop_prob=p), key)) for p in ps]
         m, lo, hi = map(np.array, zip(*st))
+        for p_, mv in zip(ps, m):
+            REG.num(f"drop{int(round(p_ * 100))}_{key}", mv, 2 if key == "time_in_R60" else 1)
         ax.plot(np.array(ps) * 100, m, "-o", color=NAVY)
         ax.fill_between(np.array(ps) * 100, lo, hi, color=NAVY, alpha=0.15)
         ax.set_xlabel("потерянных кадров, %")
         ax.set_ylabel(lab)
     fig.suptitle("Потеря кадров", fontweight="bold")
     save(fig, G, "frame_loss", num="R3", title="Устойчивость к потерям кадров", purpose="Работа при нестабильной камере",
-         data=[path("robustness", "drops.csv")], n_obs=f"{len(ps)} уровней × {nsub}", result="см. рисунок", **common,
+         data=[path("robustness", "drops.csv")], n_obs=f"{len(ps)} уровней × {nsub}",
+         result="; ".join(f"{p_ * 100:g} % потерь: ошибка {REG.numbers[f'drop{int(round(p_ * 100))}_err_median']} px, "
+                          f"lag90 {REG.numbers[f'drop{int(round(p_ * 100))}_lag90_ms']} мс" for p_ in ps), **common,
          limits="кадры теряются независимо")
 
     A = rows("robustness", "absence")

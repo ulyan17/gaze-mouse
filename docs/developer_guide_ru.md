@@ -85,7 +85,7 @@ python tools/validate_readme.py --report             # согласованно�
 | `benchmarks/scripts/figs/` | построение рисунков по сохранённым таблицам; стиль и реестр — `style.py` |
 | `benchmarks/results/studies/<исследование>/` | таблицы CSV и `meta.json` (зёрна, параметры, окружение, коммит) |
 | `benchmarks/statistics/readme_numbers.json` | числа, которые README берёт из данных (проверяются `validate_readme.py`) |
-| `benchmarks/figures/{svg,pdf,png300}/` | рисунки для публикаций (формируются заново, в Git не хранятся) |
+| `benchmarks/figures/{svg,pdf,png300}/` | рисунки для публикаций (SVG, PDF, PNG 300 dpi; хранятся в Git, повторное построение не меняет файлы) |
 | `docs/assets/figures/` | рисунки PNG 150 dpi для README и реестр `registry.json` |
 
 Принципы, которые обязательны для новых исследований:

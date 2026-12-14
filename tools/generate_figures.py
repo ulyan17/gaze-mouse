@@ -4,7 +4,8 @@
     python tools/generate_figures.py --only accuracy filters
 
 Рисунки для README: docs/assets/figures/<группа>/figNN_*.png (150 dpi).
-Версии для публикации: benchmarks/figures/{svg,pdf,png300}/ (не хранятся в Git, воспроизводятся этой командой).
+Версии для публикации: benchmarks/figures/{svg,pdf,png300}/ (хранятся в Git; метаданные без даты, поэтому повторное
+построение даёт те же файлы).
 Реестр рисунков: docs/assets/figures/registry.json; числа для README: benchmarks/statistics/readme_numbers.json.
 """
 from __future__ import annotations
