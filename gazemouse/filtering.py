@@ -133,7 +133,7 @@ class OneEuroFilter:
 class OneEuro2D:
     name = "one_euro"
 
-    def __init__(self, min_cutoff: float = 0.6, beta: float = 0.004, d_cutoff: float = 1.0) -> None:
+    def __init__(self, min_cutoff: float = 0.6, beta: float = 0.0015, d_cutoff: float = 1.0) -> None:
         self.fx = OneEuroFilter(min_cutoff, beta, d_cutoff)
         self.fy = OneEuroFilter(min_cutoff, beta, d_cutoff)
 

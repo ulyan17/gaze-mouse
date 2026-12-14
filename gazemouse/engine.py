@@ -513,8 +513,13 @@ class GazeEngine:
         if len(self._frame_ts) > 2:
             span = self._frame_ts[-1] - self._frame_ts[0]
             fps = (len(self._frame_ts) - 1) / span if span > 0 else 0.0
+        t7 = time.perf_counter()
         snap = self._make_snapshot(frame, face, n_faces, qrep, raw_xy, gaze, out, conf, tracking_ok, fps, age_ms,
                                    tm, pose_warn)
+        tm["snapshot"] = (time.perf_counter() - t7) * 1000.0
+        tm["total"] = (time.perf_counter() - t_start) * 1000.0
+        self._proc_times[-1] = tm["total"]
+        proc_ms = tm["total"]
         with self._snap_lock:
             self._snap = snap
         if self.logger is not None:

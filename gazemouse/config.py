@@ -53,7 +53,7 @@ class FilterSettings:
     adaptive_v_low: float = _f(300.0, min=10.0, max=5000.0)
     adaptive_v_high: float = _f(2500.0, min=100.0, max=20000.0)
     one_euro_min_cutoff: float = _f(0.6, min=0.01, max=10.0)
-    one_euro_beta: float = _f(0.004, min=0.0, max=1.0)
+    one_euro_beta: float = _f(0.0015, min=0.0, max=1.0)
     one_euro_d_cutoff: float = _f(1.0, min=0.1, max=10.0)
     kalman_q: float = _f(4.0e5, min=1.0, max=1.0e9, label="Спектральная плотность ускорения, px²/с³")
     kalman_r_px: float = _f(45.0, min=1.0, max=500.0, label="СКО измерения, px")
@@ -62,7 +62,7 @@ class FilterSettings:
     outlier_confirm_px: float = _f(140.0, min=10.0, max=2000.0)
     max_age_ms: float = _f(250.0, min=30.0, max=2000.0, label="Максимальный возраст измерения, мс")
     reset_after_ms: float = _f(1000.0, min=100.0, max=10000.0)
-    saccade_velocity_px_s: float = _f(1200.0, min=50.0, max=20000.0, label="Порог скорости саккады, px/с")
+    saccade_velocity_px_s: float = _f(3500.0, min=50.0, max=20000.0, label="Порог скорости саккады, px/с")
 
 
 @dataclass

@@ -169,14 +169,22 @@ class GazeBehaviour:
         self._target = None
 
     def update(self, target, t: float) -> np.ndarray:
+        dt = 0.0 if getattr(self, "_t_prev", None) is None else max(0.0, t - self._t_prev)
+        self._t_prev = t
         if target is not None:
             tgt = np.asarray(target, float)
             if self._target is None or np.hypot(*(tgt - self._target)) > 1.0:
                 self._target = tgt
-                lat = self.rng.uniform(0.18, 0.25)
                 amp = float(np.hypot(*(tgt - self.pos)))
+                if amp < 90 and self._t_start < 0:
+                    # плавное прослеживание медленно движущейся цели (без латентности саккады)
+                    step = min(amp, 900.0 * max(dt, 1 / 60))
+                    if amp > 1e-6:
+                        self.pos = self.pos + (tgt - self.pos) / amp * step
+                    return self.pos
                 self._from, self._to = self.pos.copy(), tgt
-                self._t_start = t + lat
+                if self._t_start < 0 or self._t_start <= t:
+                    self._t_start = t + self.rng.uniform(0.18, 0.25)   # латентность новой саккады
                 self._dur = 0.025 + 0.00003 * amp  # ~50 мс для 800 px
         if self._t_start >= 0 and t >= self._t_start:
             s = min(1.0, (t - self._t_start) / self._dur)
