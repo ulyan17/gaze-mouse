@@ -33,7 +33,10 @@ def main() -> int:
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    os.environ["GAZEMOUSE_HOME"] = tempfile.mkdtemp(prefix="gm_shots_")
+    home = Path(tempfile.gettempdir()) / "GazeMouse-demo"
+    import shutil as _sh
+    _sh.rmtree(home, ignore_errors=True)
+    os.environ["GAZEMOUSE_HOME"] = str(home)  # нейтральный путь: он виден на экранах результатов протоколов
 
     from PySide6.QtCore import QTimer
     from PySide6.QtGui import QGuiApplication
@@ -226,6 +229,31 @@ def main() -> int:
             win.show_page("home")
             yield from wait(0.8)
             shot(f"home_{theme}", cap)
+        # дополнительные экраны — в конце, чтобы номера прежних снимков не менялись
+        ctl.settings.ui.theme = "light"
+        apply_theme(app, ctl.settings.ui)
+        win.show_page("settings")
+        for i in range(sp.tabs.count()):
+            if i in (3, 6):
+                continue
+            sp.tabs.setCurrentIndex(i)
+            yield from wait(0.4)
+            shot(f"settings_tab{i}", "Настройки: " + sp.tabs.tabText(i))
+        win.show_page("keyboard")
+        kb._control("lang")
+        for ch in "GAZE MOUSE":
+            kb._type(ch) if ch != " " else kb._control("space")
+            yield from wait(0.05)
+        yield from wait(0.6)
+        shot("keyboard_en", "Виртуальная клавиатура: английская раскладка")
+        kb._control("lang")
+        win.show_page("home")
+        ctl.start_control()
+        yield from until(lambda: ctl.snapshot.app_state == "active", 15)
+        yield from wait(1.5)
+        ctl._hotkey_stop()
+        yield from wait(1.2)
+        shot("emergency_stop", "Состояние после аварийной остановки клавишей F9 (весь экран)", screen=True)
         (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
         if not a.fast:
             import shutil

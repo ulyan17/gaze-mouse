@@ -142,5 +142,41 @@
   {
     "file": "36_home_contrast.png",
     "caption": "Высококонтрастная тема"
+  },
+  {
+    "file": "37_settings_tab0.png",
+    "caption": "Настройки: Камера"
+  },
+  {
+    "file": "38_settings_tab1.png",
+    "caption": "Настройки: Отслеживание"
+  },
+  {
+    "file": "39_settings_tab2.png",
+    "caption": "Настройки: Сглаживание"
+  },
+  {
+    "file": "40_settings_tab4.png",
+    "caption": "Настройки: Удержание взгляда"
+  },
+  {
+    "file": "41_settings_tab5.png",
+    "caption": "Настройки: Управление"
+  },
+  {
+    "file": "42_settings_tab7.png",
+    "caption": "Настройки: Калибровка"
+  },
+  {
+    "file": "43_settings_tab8.png",
+    "caption": "Настройки: Система"
+  },
+  {
+    "file": "44_keyboard_en.png",
+    "caption": "Виртуальная клавиатура: английская раскладка"
+  },
+  {
+    "file": "45_emergency_stop.png",
+    "caption": "Состояние после аварийной остановки клавишей F9 (весь экран)"
   }
 ]
