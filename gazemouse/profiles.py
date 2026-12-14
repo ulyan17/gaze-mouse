@@ -76,6 +76,7 @@ class Profile:
             "metrics": {k: result.get(k) for k in ("stats", "hit_rate", "hit_ci95", "radius", "failures",
                                                    "n_targets", "model", "feature_set", "seed")},
             "validation_items": result.get("items", []),
+            "calibration_points": result.get("calibration_points", []),
             "monitor": monitor.to_dict(),
             "camera": {k: camera_info.get(k) for k in ("index", "width", "height", "backend")},
             "settings": settings_snapshot,
