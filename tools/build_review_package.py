@@ -518,7 +518,8 @@ def pandoc_docx(md: str, out: Path, title: str, subtitle: str, tmp: Path, resour
             elif not in_code and line.startswith("# "):
                 items.append(f"* **{line[2:].strip()}**")
             elif not in_code and line.startswith("## "):
-                items.append(f"    * {line[3:].strip()}")
+                # «1. Заголовок» внутри пункта списка pandoc понял бы как вложенный нумерованный список
+                items.append("    * " + re.sub(r"^(\d+)\.", r"\1\\.", line[3:].strip()))
         md = "**Содержание**\n\n" + "\n".join(items) + PAGE_BREAK + md
     src.write_text(meta + md, encoding="utf-8")
     cmd = ["pandoc", str(src), "-f", "markdown+tex_math_dollars", "-o", str(out), f"--reference-doc={_reference_docx(tmp)}",
