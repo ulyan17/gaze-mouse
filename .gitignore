@@ -30,3 +30,6 @@ REVIEW_PACKAGE/
 
 # рисунки для публикаций (SVG/PDF/PNG 300 dpi) воспроизводятся tools/generate_figures.py --all
 benchmarks/figures/
+
+# комплект для рецензирования исследовательской части (tools/build_research_review.py) не хранится в Git
+GAZE_MOUSE_RESEARCH_REVIEW/
