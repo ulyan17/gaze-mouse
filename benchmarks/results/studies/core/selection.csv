@@ -1,0 +1,89 @@
+seed,npts,chosen,label
+100,5,linear,линейная
+100,9,linear,линейная
+100,16,ridge,ridge (α=0.001)
+101,5,rbf,"RBF (α=0.01, γ=0.8)"
+101,9,rbf,"RBF (α=0.1, γ=0.05)"
+101,16,linear,линейная
+102,5,ridge,ridge (α=0.001)
+102,9,linear,линейная
+102,16,linear,линейная
+103,5,ridge,ridge (α=0.001)
+103,9,ridge,ridge (α=0.001)
+103,16,ridge,ridge (α=0.001)
+104,5,linear,линейная
+104,9,ridge,ridge (α=0.001)
+104,16,linear,линейная
+105,5,ridge,ridge (α=0.001)
+105,9,ridge,ridge (α=0.001)
+105,16,ridge,ridge (α=0.001)
+106,5,ridge,ridge (α=0.001)
+106,9,ridge,ridge (α=0.001)
+106,16,ridge,ridge (α=0.001)
+107,5,rbf,"RBF (α=0.1, γ=0.8)"
+107,9,rbf,"RBF (α=0.01, γ=0.8)"
+107,16,rbf,"RBF (α=0.1, γ=0.05)"
+108,5,ridge,ridge (α=0.001)
+108,9,ridge,ridge (α=0.001)
+108,16,linear,линейная
+109,5,linear,линейная
+109,9,ridge,ridge (α=0.001)
+109,16,ridge,ridge (α=0.001)
+110,5,linear,линейная
+110,9,ridge,ridge (α=0.001)
+110,16,linear,линейная
+111,5,ridge,ridge (α=0.001)
+111,9,linear,линейная
+111,16,linear,линейная
+112,5,linear,линейная
+112,9,linear,линейная
+112,16,linear,линейная
+113,5,ridge,ridge (α=0.001)
+113,9,ridge,ridge (α=0.001)
+113,16,linear,линейная
+114,5,ridge,ridge (α=0.001)
+114,9,ridge,ridge (α=0.001)
+114,16,ridge,ridge (α=0.001)
+115,5,rbf,"RBF (α=0.01, γ=0.8)"
+115,9,rbf,"RBF (α=0.01, γ=0.8)"
+115,16,rbf,"RBF (α=0.1, γ=0.05)"
+116,5,rbf,"RBF (α=0.1, γ=0.8)"
+116,9,rbf,"RBF (α=0.1, γ=0.05)"
+116,16,rbf,"RBF (α=0.01, γ=0.05)"
+117,5,rbf,"RBF (α=0.1, γ=0.8)"
+117,9,ridge,ridge (α=0.01)
+117,16,ridge,ridge (α=0.001)
+118,5,rbf,"RBF (α=0.01, γ=0.8)"
+118,9,ridge,ridge (α=0.001)
+118,16,ridge,ridge (α=0.001)
+119,5,ridge,ridge (α=0.001)
+119,9,ridge,ridge (α=0.001)
+119,16,ridge,ridge (α=0.001)
+120,5,ridge,ridge (α=0.001)
+121,5,ridge,ridge (α=0.001)
+121,9,ridge,ridge (α=0.001)
+121,16,ridge,ridge (α=0.001)
+122,5,linear,линейная
+122,9,ridge,ridge (α=0.01)
+122,16,ridge,ridge (α=0.01)
+123,5,ridge,ridge (α=0.001)
+123,9,ridge,ridge (α=0.001)
+123,16,linear,линейная
+124,5,ridge,ridge (α=0.001)
+124,9,ridge,ridge (α=0.001)
+124,16,linear,линейная
+125,5,rbf,"RBF (α=0.01, γ=0.8)"
+125,9,ridge,ridge (α=0.001)
+125,16,ridge,ridge (α=0.001)
+126,5,ridge,ridge (α=0.001)
+126,9,ridge,ridge (α=0.001)
+126,16,linear,линейная
+127,5,linear,линейная
+127,9,linear,линейная
+127,16,ridge,ridge (α=0.001)
+128,5,ridge,ridge (α=0.01)
+128,9,linear,линейная
+128,16,ridge,ridge (α=0.001)
+129,5,linear,линейная
+129,9,ridge,ridge (α=0.001)
+129,16,linear,линейная

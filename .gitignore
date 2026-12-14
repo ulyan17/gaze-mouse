@@ -27,3 +27,6 @@ benchmarks/results/*/raw/
 
 # комплект для рецензирования формируется tools/build_review_package.py и не хранится в Git
 REVIEW_PACKAGE/
+
+# рисунки для публикаций (SVG/PDF/PNG 300 dpi) воспроизводятся tools/generate_figures.py --all
+benchmarks/figures/
