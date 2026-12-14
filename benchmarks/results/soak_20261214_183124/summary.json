@@ -1,0 +1,31 @@
+{
+  "hours": 0.5,
+  "source": "синтетический пользователь 640px @ 30.0 кадр/с, с отрисовкой кадра",
+  "detector": "SimulatedDetector (MediaPipe не использовался — нет модели в среде испытания)",
+  "hardware": {
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.13.18",
+    "mediapipe": "1.4.0",
+    "cv2": "5.1.0",
+    "numpy": "2.5.5",
+    "PySide6": "6.12.1",
+    "cpu_count": 2
+  },
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "samples": 30,
+  "calibration": "results",
+  "fps_median": 30.0,
+  "fps_min": 29.97,
+  "proc_median_ms": 1.6139999999999999,
+  "proc_p95_ms_max": 3.227,
+  "frame_age_ms_median": 0.12,
+  "rss_start_mb": 82.5,
+  "rss_end_mb": 82.7,
+  "rss_slope_mb_per_hour": 0.42714126807562425,
+  "proc_slope_ms_per_hour": -0.10707897664071049,
+  "frames": 55497,
+  "mouse_moves": 33494,
+  "button_events": 122
+}

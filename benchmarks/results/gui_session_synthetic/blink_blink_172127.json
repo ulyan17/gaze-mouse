@@ -1,0 +1,429 @@
+{
+  "protocol": "blink",
+  "scheme": "blink",
+  "started": "2026-12-14 17:17:58",
+  "scenarios": [
+    {
+      "key": "natural",
+      "title": "Естественное моргание",
+      "instruction": "Смотрите на экран и моргайте как обычно. Ничего не делайте.",
+      "duration_s": 30.0,
+      "cue_every_s": 0.0,
+      "n_cues": 0,
+      "expected": null,
+      "cue_text": ""
+    },
+    {
+      "key": "left",
+      "title": "Левый клик",
+      "instruction": "По сигналу закройте глаза на 1 секунду.",
+      "duration_s": 21.0,
+      "cue_every_s": 6,
+      "n_cues": 3,
+      "expected": "left_click",
+      "cue_text": "закройте глаза на 1 секунду"
+    },
+    {
+      "key": "right",
+      "title": "Правый клик",
+      "instruction": "По сигналу закройте глаза на 2 секунды.",
+      "duration_s": 24.0,
+      "cue_every_s": 7,
+      "n_cues": 3,
+      "expected": "right_click",
+      "cue_text": "закройте глаза на 2 секунды"
+    },
+    {
+      "key": "double",
+      "title": "Двойной клик",
+      "instruction": "По сигналу моргните дважды (по 0.4 с).",
+      "duration_s": 24.0,
+      "cue_every_s": 7,
+      "n_cues": 3,
+      "expected": "double_click",
+      "cue_text": "моргните дважды (по 0.4 с)"
+    },
+    {
+      "key": "frequent",
+      "title": "Частое моргание",
+      "instruction": "Моргайте часто и быстро, как при сухости глаз.",
+      "duration_s": 7.5,
+      "cue_every_s": 0.0,
+      "n_cues": 0,
+      "expected": null,
+      "cue_text": ""
+    },
+    {
+      "key": "long_close",
+      "title": "Длительное закрытие глаз",
+      "instruction": "По сигналу закройте глаза примерно на 5 секунд.",
+      "duration_s": 33.0,
+      "cue_every_s": 10,
+      "n_cues": 3,
+      "expected": "toggle_pause",
+      "cue_text": "закройте глаза на 5 секунд"
+    },
+    {
+      "key": "occlusion",
+      "title": "Перекрытие лица",
+      "instruction": "По сигналу закройте лицо рукой на 2 секунды.",
+      "duration_s": 21.0,
+      "cue_every_s": 6,
+      "n_cues": 3,
+      "expected": null,
+      "cue_text": "закройте лицо рукой"
+    },
+    {
+      "key": "head",
+      "title": "Поворот головы",
+      "instruction": "Медленно поворачивайте голову влево-вправо и вверх-вниз.",
+      "duration_s": 7.5,
+      "cue_every_s": 0.0,
+      "n_cues": 0,
+      "expected": null,
+      "cue_text": ""
+    },
+    {
+      "key": "camera_loss",
+      "title": "Потеря камеры",
+      "instruction": "По сигналу помощник закрывает объектив камеры на 3 секунды.",
+      "duration_s": 19.0,
+      "cue_every_s": 8,
+      "n_cues": 2,
+      "expected": null,
+      "cue_text": "закройте объектив камеры"
+    },
+    {
+      "key": "return",
+      "title": "Возвращение лица",
+      "instruction": "По сигналу отвернитесь от камеры или выйдите из кадра на 3 секунды, затем вернитесь.",
+      "duration_s": 21.0,
+      "cue_every_s": 9,
+      "n_cues": 2,
+      "expected": null,
+      "cue_text": "отвернитесь и вернитесь"
+    }
+  ],
+  "classification": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "tn": 80,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "recall_ci95": [
+      0.7574992425007574,
+      1.0
+    ]
+  },
+  "false_clicks_negative": 0,
+  "negative_time_min": 1.7666666666666666,
+  "false_clicks_per_min": 0.0,
+  "false_clicks_per_min_ci95": [
+    0.0,
+    2.0880449740267557
+  ],
+  "false_clicks_per_10min": 0.0,
+  "latency_ms": {
+    "n": 12,
+    "mean": 65.6840557500497,
+    "median": 66.01789199976338,
+    "rmse": 65.72804355188312,
+    "sd": 2.511181405983296,
+    "p90": 68.02885170027366,
+    "p95": 68.45228380020671,
+    "max": 68.9063330000863
+  },
+  "confusion": {
+    "left_click": {
+      "left_click": 3,
+      "right_click": 0,
+      "double_click": 0,
+      "toggle_pause": 0,
+      "confirm": 0,
+      "none": 0
+    },
+    "right_click": {
+      "left_click": 0,
+      "right_click": 3,
+      "double_click": 0,
+      "toggle_pause": 0,
+      "confirm": 0,
+      "none": 0
+    },
+    "double_click": {
+      "left_click": 0,
+      "right_click": 0,
+      "double_click": 3,
+      "toggle_pause": 0,
+      "confirm": 0,
+      "none": 0
+    },
+    "toggle_pause": {
+      "left_click": 0,
+      "right_click": 0,
+      "double_click": 0,
+      "toggle_pause": 3,
+      "confirm": 0,
+      "none": 0
+    },
+    "none": {
+      "left_click": 0,
+      "right_click": 0,
+      "double_click": 0,
+      "toggle_pause": 0,
+      "confirm": 0,
+      "none": 7
+    }
+  },
+  "cues": [
+    {
+      "scenario": "left",
+      "t": 5955.518350729,
+      "expected": "left_click",
+      "detected": "left_click",
+      "latency_ms": 65.3463799999372,
+      "from_cue_ms": 1532.5113479993888
+    },
+    {
+      "scenario": "left",
+      "t": 5961.518350729,
+      "expected": "left_click",
+      "detected": "left_click",
+      "latency_ms": 68.08078900030523,
+      "from_cue_ms": 1534.7813019998284
+    },
+    {
+      "scenario": "left",
+      "t": 5967.518350729,
+      "expected": "left_click",
+      "detected": "left_click",
+      "latency_ms": 66.30287600000884,
+      "from_cue_ms": 1533.6117749993718
+    },
+    {
+      "scenario": "right",
+      "t": 5976.551518961,
+      "expected": "right_click",
+      "detected": "right_click",
+      "latency_ms": 65.06068900034734,
+      "from_cue_ms": 2598.973625000326
+    },
+    {
+      "scenario": "right",
+      "t": 5983.551518961,
+      "expected": "right_click",
+      "detected": "right_click",
+      "latency_ms": 63.36417700003949,
+      "from_cue_ms": 2600.398211000538
+    },
+    {
+      "scenario": "right",
+      "t": 5990.551518961,
+      "expected": "right_click",
+      "detected": "right_click",
+      "latency_ms": 67.29847699989477,
+      "from_cue_ms": 2599.3199250006
+    },
+    {
+      "scenario": "double",
+      "t": 6000.585079849,
+      "expected": "double_click",
+      "detected": "double_click",
+      "latency_ms": 60.15586200010148,
+      "from_cue_ms": 1732.9863340000884
+    },
+    {
+      "scenario": "double",
+      "t": 6007.585079849,
+      "expected": "double_click",
+      "detected": "double_click",
+      "latency_ms": 62.98492899986741,
+      "from_cue_ms": 1732.3632329998873
+    },
+    {
+      "scenario": "double",
+      "t": 6014.585079849,
+      "expected": "double_click",
+      "detected": "double_click",
+      "latency_ms": 67.41383300050074,
+      "from_cue_ms": 1733.1364780002332
+    },
+    {
+      "scenario": "long_close",
+      "t": 6032.087284579,
+      "expected": "toggle_pause",
+      "detected": "toggle_pause",
+      "latency_ms": 65.73290799951792,
+      "from_cue_ms": 5597.270668999954
+    },
+    {
+      "scenario": "long_close",
+      "t": 6042.087284579,
+      "expected": "toggle_pause",
+      "detected": "toggle_pause",
+      "latency_ms": 68.9063330000863,
+      "from_cue_ms": 5599.949135000315
+    },
+    {
+      "scenario": "long_close",
+      "t": 6052.087284579,
+      "expected": "toggle_pause",
+      "detected": "toggle_pause",
+      "latency_ms": 67.56141599998955,
+      "from_cue_ms": 5596.676862000095
+    },
+    {
+      "scenario": "occlusion",
+      "t": 6065.119383082,
+      "expected": null,
+      "detected": null,
+      "latency_ms": null
+    },
+    {
+      "scenario": "occlusion",
+      "t": 6071.119383082,
+      "expected": null,
+      "detected": null,
+      "latency_ms": null
+    },
+    {
+      "scenario": "occlusion",
+      "t": 6077.119383082,
+      "expected": null,
+      "detected": null,
+      "latency_ms": null
+    },
+    {
+      "scenario": "camera_loss",
+      "t": 6093.651288173,
+      "expected": null,
+      "detected": null,
+      "latency_ms": null
+    },
+    {
+      "scenario": "camera_loss",
+      "t": 6101.651288173,
+      "expected": null,
+      "detected": null,
+      "latency_ms": null
+    },
+    {
+      "scenario": "return",
+      "t": 6112.686124148,
+      "expected": null,
+      "detected": null,
+      "latency_ms": null
+    },
+    {
+      "scenario": "return",
+      "t": 6121.686124148,
+      "expected": null,
+      "detected": null,
+      "latency_ms": null
+    }
+  ],
+  "events": [
+    {
+      "scenario": "left",
+      "t": 5957.050862077,
+      "action": "left_click",
+      "gesture": "long",
+      "latency_ms": 65.3463799999372,
+      "matched": true
+    },
+    {
+      "scenario": "left",
+      "t": 5963.053132031,
+      "action": "left_click",
+      "gesture": "long",
+      "latency_ms": 68.08078900030523,
+      "matched": true
+    },
+    {
+      "scenario": "left",
+      "t": 5969.051962504,
+      "action": "left_click",
+      "gesture": "long",
+      "latency_ms": 66.30287600000884,
+      "matched": true
+    },
+    {
+      "scenario": "right",
+      "t": 5979.150492586,
+      "action": "right_click",
+      "gesture": "extra_long",
+      "latency_ms": 65.06068900034734,
+      "matched": true
+    },
+    {
+      "scenario": "right",
+      "t": 5986.151917172,
+      "action": "right_click",
+      "gesture": "extra_long",
+      "latency_ms": 63.36417700003949,
+      "matched": true
+    },
+    {
+      "scenario": "right",
+      "t": 5993.150838886,
+      "action": "right_click",
+      "gesture": "extra_long",
+      "latency_ms": 67.29847699989477,
+      "matched": true
+    },
+    {
+      "scenario": "double",
+      "t": 6002.318066183,
+      "action": "double_click",
+      "gesture": "double_short",
+      "latency_ms": 60.15586200010148,
+      "matched": true
+    },
+    {
+      "scenario": "double",
+      "t": 6009.317443082,
+      "action": "double_click",
+      "gesture": "double_short",
+      "latency_ms": 62.98492899986741,
+      "matched": true
+    },
+    {
+      "scenario": "double",
+      "t": 6016.318216327,
+      "action": "double_click",
+      "gesture": "double_short",
+      "latency_ms": 67.41383300050074,
+      "matched": true
+    },
+    {
+      "scenario": "long_close",
+      "t": 6037.684555248,
+      "action": "toggle_pause",
+      "gesture": "very_long",
+      "latency_ms": 65.73290799951792,
+      "matched": true
+    },
+    {
+      "scenario": "long_close",
+      "t": 6047.687233714,
+      "action": "toggle_pause",
+      "gesture": "very_long",
+      "latency_ms": 68.9063330000863,
+      "matched": true
+    },
+    {
+      "scenario": "long_close",
+      "t": 6057.683961441,
+      "action": "toggle_pause",
+      "gesture": "very_long",
+      "latency_ms": 67.56141599998955,
+      "matched": true
+    }
+  ],
+  "repeated_events": 0,
+  "note": "Целевые показатели (≥95 % распознавания, ≤1 ложного клика за 10 минут) подтверждаются только реальным испытанием с достаточной суммарной длительностью наблюдения.",
+  "source": "synthetic",
+  "profile": "a56b6594d46e"
+}

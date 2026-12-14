@@ -24,3 +24,6 @@ research_data/
 *.mkv
 face_*.png
 benchmarks/results/*/raw/
+
+# комплект для рецензирования формируется tools/build_review_package.py и не хранится в Git
+REVIEW_PACKAGE/
