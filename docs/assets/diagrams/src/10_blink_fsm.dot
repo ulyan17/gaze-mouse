@@ -1,0 +1,23 @@
+digraph blink_fsm {
+  //INCLUDE_STYLE
+  rankdir=TB; nodesep=0.5; ranksep=0.45;
+  label="Рис. С10. Автомат распознавания моргания (gestures/blink.py: BlinkStateMachine), схема «моргание»"; labelloc=t;
+  node [shape=box, style="rounded,filled"];
+  OPEN [fillcolor="#E6F4F3"]; CLOSING; CLOSED; OPENING; CLS [label="классификация\nпо длительности d", shape=diamond, fillcolor="#FFF4E0"];
+  CAND [label="GESTURE_CANDIDATE\n(ждём второе короткое ≤ 700 мс)"]; CONF [label="CONFIRMED\n→ действие"]; COOL [label="COOLDOWN 450 мс"];
+  LOST [label="TRACKING_LOST\n(эпизод отменён)", fillcolor="#F8E3E7", color="#8C1C3A"];
+  OPEN -> CLOSING [label="хотя бы один глаз\nниже порога закрытия"];
+  CLOSING -> OPEN [label="открылся раньше\n40 мс (дребезг)"];
+  CLOSING -> CLOSED [label="закрыт ≥ 40 мс"];
+  CLOSED -> OPENING [label="оба выше порога открытия"];
+  OPENING -> CLOSED [label="снова закрыт"];
+  OPENING -> CLS [label="открыт ≥ 60 мс"];
+  CLS -> OPEN [label="d < 320 мс: естественное"];
+  CLS -> CAND [label="320–550 мс: короткое"];
+  CAND -> CONF [label="второе короткое:\nдвойной клик"];
+  CAND -> OPEN [label="тайм-аут: одиночное\nкороткое игнорируется"];
+  CLS -> CONF [label="550–1500 мс: левый клик\n1500–3000 мс: правый клик\n> 3000 мс: пауза/продолжить\nподмигивание: по схеме"];
+  CONF -> COOL -> OPEN;
+  {CLOSING CLOSED OPENING CAND} -> LOST [label="лицо потеряно / разрыв > 220 мс", color="#8C1C3A", fontcolor="#8C1C3A"];
+  LOST -> OPEN [label="глаза открыты ≥ 300 мс"];
+}

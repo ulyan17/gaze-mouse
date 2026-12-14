@@ -1,0 +1,29 @@
+digraph threads {
+  //INCLUDE_STYLE
+  rankdir=LR;
+  label="Рис. С3. Потоки выполнения и обмен данными (задержка не накапливается: хранится только последний кадр)"; labelloc=t;
+  subgraph cluster_cap { label="поток захвата (FrameSource)"; style="rounded"; color="#1B9E9A";
+    grab [label="read() камеры / видео /\nсимулятора, отметка времени"];
+    buf [label="буфер «последний кадр»\n(перезапись, счётчик пропусков)", shape=cylinder, fillcolor="#E6F4F3"];
+    rec [label="переподключение\nпри потере камеры"];
+    grab -> buf; grab -> rec [style=dashed]; rec -> grab [style=dashed];
+  }
+  subgraph cluster_eng { label="поток конвейера (GazeEngine._run)"; style="rounded"; color="#1B2A49";
+    loop [label="ждать новый кадр →\nprocess(frame)"];
+    cmd [label="очередь команд\n(калибровка, режим, настройки)", shape=cylinder];
+    snap [label="Snapshot (под блокировкой)", shape=cylinder, fillcolor="#DDE7F5"];
+    ev [label="очередь событий\n(жесты, клики, ошибки)", shape=cylinder];
+    loop -> snap; loop -> ev; cmd -> loop;
+  }
+  subgraph cluster_ui { label="поток интерфейса Qt"; style="rounded"; color="#2166AC";
+    tick [label="QTimer 33 мс: snapshot(),\ndrain_events(), отрисовка"];
+    post [label="действия пользователя →\nengine.post(команда)"];
+  }
+  subgraph cluster_hk { label="поток глобальной клавиши"; style="rounded"; color="#8C1C3A";
+    hk [label="RegisterHotKey / XGrabKey\n(F9 по умолчанию)", fillcolor="#F8E3E7"];
+  }
+  stop [label="emergency_stop():\nбез ожидания кадра,\nотпускание кнопок под блокировкой", fillcolor="#F8E3E7", color="#8C1C3A"];
+  buf -> loop [label="latest()"]; snap -> tick; ev -> tick; post -> cmd;
+  hk -> stop [color="#8C1C3A"]; tick -> stop [label="кнопка «Стоп» / Esc", color="#8C1C3A", fontcolor="#8C1C3A"];
+  stop -> loop [style=dashed, label="состояние → PREVIEW"];
+}

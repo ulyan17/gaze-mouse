@@ -1,0 +1,15 @@
+digraph model_selection {
+  //INCLUDE_STYLE
+  rankdir=TB; nodesep=0.35; ranksep=0.35;
+  label="Рис. С8. Обучение и выбор регрессионной модели (gaze/models.py: select_model, logo_cv)"; labelloc=t;
+  g [label="группы: фиксация k → (Zk, Yk)\n+ фрагменты этапа головы (Zh, центр)"];
+  cand [label="кандидаты (15):\nлинейная;\nridge α ∈ {1e-3, 1e-2, 1e-1, 1};\npoly2 α ∈ {1e-3 … 1};\nRBF α ∈ {1e-2, 1e-1} × γ ∈ {0.05, 0.2, 0.8}"];
+  cv [label="leave-one-point-out:\nобучение без точки k (+ фрагменты головы),\nошибка медианного прогноза точки k"];
+  cnt [label="точек ≥ 4?", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  m [label="средняя ошибка CV\nкаждого кандидата"];
+  pick [label="выбор: новый кандидат заменяет лучшего,\nтолько если ошибка меньше на > 3 %\n(в порядке возрастания сложности)", fillcolor="#DDE7F5"];
+  def [label="по умолчанию — ridge"];
+  fin [label="обучение выбранной модели\nна всех данных"];
+  gm [label="GazeMapper: модель, нормировка,\nопорная поза, диапазон поз,\nотчёт CV", fillcolor="#E6F4F3"];
+  g -> cand -> cnt; cnt -> cv [label="да"]; cnt -> def [label="нет"]; cv -> m -> pick -> fin; def -> fin; fin -> gm;
+}

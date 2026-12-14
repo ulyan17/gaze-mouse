@@ -1,0 +1,26 @@
+digraph experiment_scheme {
+  //INCLUDE_STYLE
+  rankdir=TB; ranksep=0.35;
+  label="Рис. С12. Схема экспериментального исследования (benchmarks/scripts/studies, tools/*)"; labelloc=t;
+  subgraph cluster_sim { label="вычислительные эксперименты (выполнены)"; style="rounded"; color="#1B2A49";
+    seeds [label="«испытуемые»: 30 оценочных seed 100–129\n+ 10 для подбора параметров seed 500–509"];
+    cond [label="условия: анатомия, шум ×0.7–1.6, покачивание,\nрасстояние 520–680 мм, камера 640×480 / 1280×720,\nэкран 15.6″ / 23.8″, частота морганий"];
+    calib [label="калибровка тем же автоматом, что в программе\n(повтор при неудаче учитывается)"];
+    tgt [label="независимые цели: сетка без калибровочных точек;\nотдельные цели для подбора параметров"];
+    conf [label="конфигурации на одних и тех же данных\n(модели, признаки, фильтры, пороги, абляция)"];
+    agg [label="метрики → медиана по «испытуемому»\n(кадры и цели не считаются независимыми)"];
+    stat [label="статистика: бутстреп-ДИ, Уилкоксон,\nпоправка Холма, ранговая бисериальная r"];
+    seeds -> cond -> calib -> tgt -> conf -> agg -> stat;
+  }
+  res [label="benchmarks/results/studies/*.csv + meta.json\n(seed, параметры, окружение, коммит)", shape=cylinder, fillcolor="#E6F4F3"];
+  fig [label="tools/generate_figures.py → рисунки\n+ реестр + числа для README", fillcolor="#DDE7F5"];
+  val [label="tools/validate_readme.py:\nссылки, изображения, числа README = данные"];
+  stat -> res -> fig -> val;
+  subgraph cluster_hum { label="испытания с людьми (подготовлены, НЕ выполнены)"; style="rounded,dashed"; color="#8C1C3A";
+    consent [label="согласие участника", fillcolor="#F8E3E7"];
+    p24 [label="протокол точности (р. 24 ТЗ)", fillcolor="#F8E3E7"];
+    p25 [label="протокол моргания (р. 25 ТЗ)", fillcolor="#F8E3E7"];
+    consent -> p24; consent -> p25;
+  }
+  p24 -> res [style=dashed, label="тот же формат"]; p25 -> res [style=dashed];
+}

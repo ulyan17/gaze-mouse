@@ -1,0 +1,22 @@
+digraph cursor_filter {
+  //INCLUDE_STYLE
+  rankdir=TB; ranksep=0.3;
+  label="Рис. С9. Фильтрация координат курсора (filtering.py: GazeStabilizer)"; labelloc=t;
+  in [label="прогноз (x, y), время t, возраст кадра", shape=oval, fillcolor="#DDE7F5"];
+  age [label="возраст > 250 мс\nили не число?", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  hold [label="hold(): последняя устойчивая точка", fillcolor="#F2F2F2"];
+  gap [label="пауза > 1 с?", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  rst [label="сброс фильтра"];
+  bnd [label="вне экрана + 15 %?", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  jmp [label="скачок > 260 px от прошлого\nи не подтверждён следующим\n(≤ 140 px от кандидата)?", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  pend [label="кандидат: ждать 1 кадр\n(одиночный выброс отбрасывается)"];
+  v [label="скорость v = |Δp| / Δt (реальный Δt)"];
+  ivt [label="v > 3500 px/с?", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  f [label="фильтр с реальным Δt:\nOne Euro (fc = 0.6 + β|v̂|) · EMA ·\nадаптивное EMA · Калман (x, v)", fillcolor="#DDE7F5"];
+  sac [label="саккада: выход = фильтр,\nякорь зоны переносится"];
+  fix [label="фиксация: зона нечувствительности 14 px\n(курсор стоит, пока смещение < 14 px)"];
+  out [label="StabilizerOutput (x, y, состояние)", shape=oval, fillcolor="#E6F4F3"];
+  in -> age; age -> hold [label="да"]; age -> gap [label="нет"]; gap -> rst [label="да"]; gap -> bnd [label="нет"]; rst -> bnd;
+  bnd -> hold [label="да"]; bnd -> jmp [label="нет"]; jmp -> pend [label="да"]; pend -> hold; jmp -> v [label="нет"];
+  v -> f -> ivt; ivt -> sac [label="да"]; ivt -> fix [label="нет"]; sac -> out; fix -> out; hold -> out;
+}

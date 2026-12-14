@@ -1,0 +1,17 @@
+digraph eye_features {
+  //INCLUDE_STYLE
+  rankdir=TB; nodesep=0.35; ranksep=0.35;
+  label="Рис. С4. Формирование признаков глаза (vision/eye.py, gaze/features.py)"; labelloc=t;
+  lm [label="ориентиры глаза в пикселях кадра:\nуглы pL, pR (33/133; 362/263)\nвеки pU, pD (159/145; 386/374)\nцентр радужки pI (468; 473)\nточки EAR p1…p6"];
+  ax [label="ось глаза\nex = (pR − pL)/w,  w = ‖pR − pL‖\ney ⟂ ex"];
+  gx [label="gx = (pI − pL)·ex / w\n(горизонталь, 0 — угол, 1 — другой угол)"];
+  gy [label="gy = (pI − m)·ey / w,  m — середина углов\n(вертикаль относительно линии углов)"];
+  op [label="раскрытие h = ½(‖p2−p6‖+‖p3−p5‖)\nopen = h / w;  EAR"];
+  q [label="качество = размер · радужка внутри глаза ·\nправдоподобный радиус · раскрытие\n(глаз годен при q > 0.25)"];
+  avg [label="взвешенное по качеству среднее\nправого и левого глаза\n(при q < 0.25 — только один глаз)"];
+  hp [label="поза головы: yaw, pitch, roll,\ntx, ty (доли кадра), масштаб s"];
+  raw [label="строка RAW_FIELDS:\ngx, gy, open, yaw, pitch, roll,\ntx, ty, scale, iris_x, iris_y, quality", fillcolor="#DDE7F5"];
+  A [label="A: iris_x, iris_y\n(координаты в кадре)"]; B [label="B: gx, gy, open"]; C [label="C: B + отклонения позы\nот опорной (медиана калибровки),\nln s − ln s₀", fillcolor="#DDE7F5"];
+  lm -> ax -> gx; ax -> gy; lm -> op; lm -> q; gx -> avg; gy -> avg; op -> avg; q -> avg;
+  avg -> raw; hp -> raw; raw -> A; raw -> B; raw -> C;
+}

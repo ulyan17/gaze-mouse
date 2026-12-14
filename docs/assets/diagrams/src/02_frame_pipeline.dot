@@ -1,0 +1,29 @@
+digraph frame_pipeline {
+  //INCLUDE_STYLE
+  rankdir=TB;
+  label="Рис. С2. Обработка одного кадра в GazeEngine.process() (ветвления — проверки безопасности)"; labelloc=t;
+  fr [label="кадр: изображение, t (монотонное), seq"];
+  age [label="возраст кадра > max_frame_age_ms?", shape=diamond, style="filled", fillcolor="#FFF4E0"];
+  det [label="детектор: ориентиры 478 точек\n(MediaPipe или симулятор)"];
+  nf [label="число лиц?", shape=diamond, style="filled", fillcolor="#FFF4E0"];
+  lost [label="TRACKING_LOST: движение и клики\nзапрещены, кнопки отпущены,\nжест моргания отменён", fillcolor="#F8E3E7", color="#8C1C3A"];
+  multi [label="2+ лица → пауза управления", fillcolor="#F8E3E7", color="#8C1C3A"];
+  eye [label="measure_face(): глаза (gx, gy, раскрытие, EAR,\nкачество) и поза головы (yaw, pitch, roll, tx, ty, s)"];
+  q [label="QualityMonitor: освещение, расстояние,\nглаза — рекомендации (устойчивые ≥ 1 с)"];
+  blink [label="BlinkStateMachine.update(EAR_R, EAR_L)\n→ события жестов"];
+  closed [label="глаза закрыты\nили raw = None?", shape=diamond, style="filled", fillcolor="#FFF4E0"];
+  hold [label="удержание последней устойчивой точки\n(клик — в точке «до моргания»)"];
+  map [label="GazeMapper.predict(raw): признаки C →\nрегрессия → (x, y) экрана калибровки\n+ доверие позы pose_confidence"];
+  st [label="GazeStabilizer: выбросы → I-VT →\nфильтр (реальный Δt) → зона нечувствительности"];
+  dw [label="DwellDetector (схема «удержание»)"];
+  sv [label="SafetySupervisor: разрешено ли действие\n(состояние, отсчёт, доверие, серия кликов)", fillcolor="#F8E3E7", color="#8C1C3A"];
+  mc [label="MouseController → backend ОС\n(SendInput / XTest / тестовый)"];
+  snap [label="Snapshot: превью, ориентиры, точка взгляда,\nсостояние, времена этапов → интерфейс"];
+  log [label="журнал кадра (если включён с согласия)", style="rounded,dashed"];
+  fr -> age; age -> lost [label="да"]; age -> det [label="нет"];
+  det -> nf; nf -> lost [label="0"]; nf -> multi [label="≥ 2"]; nf -> eye [label="1"];
+  eye -> q; eye -> blink; eye -> closed;
+  closed -> hold [label="да"]; closed -> map [label="нет"];
+  map -> st -> dw; st -> sv; blink -> sv; dw -> sv; hold -> sv; sv -> mc;
+  sv -> snap; lost -> snap; multi -> snap; snap -> log [style=dashed];
+}

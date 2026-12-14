@@ -1,0 +1,33 @@
+digraph calibration_flow {
+  //INCLUDE_STYLE
+  rankdir=TB; nodesep=0.3; ranksep=0.32;
+  label="Рис. С7. Индивидуальная калибровка (gaze/calibration.py: CalibrationSession, FixationCollector)"; labelloc=t;
+  s [label="старт мастера", shape=oval, fillcolor="#DDE7F5"];
+  face [label="лицо найдено и устойчиво 1.5 с?", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  cd [label="обратный отсчёт 3 с\n(Пробел — начать сразу)"];
+  bc [label="калибровка моргания (по выбору):\nестественные моргания 12 с,\n3 закрытия, подмигивания"];
+  nxt [label="следующая точка (5 / 9 / 16, «змейкой»)"];
+  move [label="перелёт и уменьшение цели;\nожидание settle 450 мс"];
+  stab [label="фиксация устойчива?\n(разброс признаков < порога)", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  col [label="сбор 800 мс: исключаются кадры\nморгания и низкого качества"];
+  out [label="робастный фильтр выбросов\n(3 медианных отклонения)"];
+  ok [label="отсчётов ≥ 10?", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  tmo [label="время точки > 5 с", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  rep [label="точка — в конец очереди\n(не более 2 повторов)"];
+  more [label="точки остались?", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  enough [label="успешных точек достаточно?", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  fail [label="«Калибровка не удалась»\n+ рекомендации", fillcolor="#F8E3E7", color="#8C1C3A"];
+  head [label="этап движения головы 9 с\n(если включён)"];
+  fit [label="обучение и выбор модели\n(рис. С8)", fillcolor="#DDE7F5"];
+  val [label="независимая проверка на 9 новых точках\n(≥ 6 % диагонали от калибровочных)"];
+  res [label="результаты: попадания R=60, медиана,\nP90/P95, карта ошибок, рекомендации"];
+  ch [label="выбор взглядом", shape=diamond, style=filled, fillcolor="#FFF4E0"];
+  save [label="сохранить в профиль", shape=oval, fillcolor="#E6F4F3"];
+  ref [label="уточнить области:\nдоп. точки там, где ошибка > 90 px"];
+  s -> face; face -> face [label="нет"]; face -> cd [label="да"]; cd -> bc -> nxt -> move -> stab;
+  stab -> col [label="да"]; stab -> tmo [label="нет"]; tmo -> stab [label="нет"]; tmo -> rep [label="да"];
+  col -> out -> ok; ok -> more [label="да"]; ok -> rep [label="нет"]; rep -> more;
+  more -> nxt [label="да"]; more -> enough [label="нет"];
+  enough -> fail [label="нет"]; enough -> head [label="да"]; head -> fit -> val -> res -> ch;
+  ch -> save [label="Сохранить"]; ch -> ref [label="Уточнить"]; ch -> nxt [label="Повторить"]; ref -> fit;
+}

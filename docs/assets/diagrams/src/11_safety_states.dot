@@ -1,0 +1,16 @@
+digraph safety_states {
+  //INCLUDE_STYLE
+  rankdir=LR;
+  label="Рис. С11. Состояния безопасного управления мышью (safety.py: SafetySupervisor)"; labelloc=t;
+  P [label="PREVIEW\nпросмотр: мышь не управляется", fillcolor="#E6F4F3"];
+  CAL [label="CALIBRATION"]; DEMO [label="DEMO"]; VAL [label="VALIDATION\n(протоколы)"];
+  CD [label="COUNTDOWN 3 с"]; A [label="ACTIVE\nуправление", fillcolor="#DDE7F5"];
+  TL [label="TRACKING_LOST", fillcolor="#F8E3E7", color="#8C1C3A"]; PA [label="PAUSED"]; ERR [label="DEVICE_ERROR", fillcolor="#F8E3E7", color="#8C1C3A"];
+  P -> CAL; CAL -> P; P -> DEMO; DEMO -> P; P -> VAL; VAL -> P;
+  P -> CD [label="«Начать управление»\n(нужна калибровка)"]; CD -> A [label="отсчёт истёк"]; CD -> P [label="лицо потеряно"];
+  A -> TL [label="нет лица / 2+ лица /\nустаревший кадр"]; TL -> A [label="700 мс устойчиво"];
+  A -> PA [label="пауза / физическая мышь /\nсерия > 4 кликов за 3 с /\nглаза закрыты > 3 с"]; PA -> CD [label="«Продолжить»"];
+  A -> P [label="«Стоп», Esc, F9", color="#8C1C3A", fontcolor="#8C1C3A"]; PA -> P [label="«Стоп»"]; TL -> P [label="«Стоп»"];
+  A -> ERR [label="камера недоступна"]; ERR -> P [label="камера вернулась"];
+  note [label="при любом выходе из ACTIVE:\nкнопки мыши отпускаются,\nперетаскивание и прокрутка отменяются", shape=note, fillcolor="#FFF4E0"];
+}

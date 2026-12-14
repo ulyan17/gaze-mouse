@@ -1,0 +1,46 @@
+digraph system_structure {
+  //INCLUDE_STYLE
+  rankdir=LR;
+  label="Рис. С1. Структурная схема программного комплекса Gaze Mouse 2.0 (пакет gazemouse)"; labelloc=t;
+  subgraph cluster_ui { label="Интерфейс (поток Qt) — gazemouse/ui"; style="rounded,dashed"; color="#2166AC";
+    mw [label="MainWindow\nстраницы: Главная, Диагностика,\nКалибровка, Настройки, Профили,\nДемонстрация, Клавиатура,\nРисование, Исследования"];
+    ctl [label="AppController\nтакт 33 мс, ROUTER (выбор взглядом),\nполноэкранные окна, лупа, панель"];
+    win [label="CalibrationWindow · ProtocolWindow\nControlPanel · GazeOverlay · Magnifier"];
+  }
+  subgraph cluster_core { label="Конвейер (отдельный поток) — engine.py"; style="rounded,dashed"; color="#1B2A49";
+    eng [label="GazeEngine\nprocess(frame) → Snapshot + события", fillcolor="#DDE7F5"];
+  }
+  subgraph cluster_vision { label="vision/"; style="rounded"; color="#9AA7BA";
+    cam [label="camera.py\nFrameSource: OpenCV / видео / симулятор"];
+    det [label="detector.py\nMediaPipe Face Landmarker (≤ 2 лиц)"];
+    eye [label="eye.py · head_pose.py · quality.py\nпризнаки глаз, EAR, поза, качество"];
+  }
+  subgraph cluster_gaze { label="gaze/"; style="rounded"; color="#9AA7BA";
+    feat [label="features.py\nнаборы A / B / C"];
+    mod [label="models.py\nlinear · ridge · poly2 · RBF,\nLOPO-выбор"];
+    cal [label="calibration.py\nCalibrationSession, GazeMapper"];
+  }
+  flt [label="filtering.py\nEMA · адаптивное EMA · One Euro · Калман,\nGazeStabilizer"];
+  subgraph cluster_gest { label="gestures/"; style="rounded"; color="#9AA7BA";
+    blk [label="blink.py\nавтомат моргания (8 состояний)"];
+    dwl [label="dwell.py\nудержание взгляда"];
+  }
+  saf [label="safety.py\nSafetySupervisor: состояния и запреты", fillcolor="#F8E3E7", color="#8C1C3A"];
+  subgraph cluster_ctrl { label="control/"; style="rounded"; color="#9AA7BA";
+    act [label="actions.py\nMouseController: клики, перетаскивание,\nпрокрутка, защита от серий"];
+    be [label="backends.py\nWin32 SendInput · X11 XTest ·\nydotool · RecordingBackend"];
+    mon [label="monitors.py\nвиртуальный рабочий стол, DPI"];
+    hk [label="hotkeys.py\nглобальная клавиша остановки\n(свой поток)", fillcolor="#F8E3E7", color="#8C1C3A"];
+  }
+  subgraph cluster_res { label="research/ · profiles.py · config.py"; style="rounded"; color="#9AA7BA";
+    rs [label="logger · protocols · metrics · plots\n(журнал только с согласия)"];
+    prof [label="profiles.py · config.py\nпрофили, настройки"];
+  }
+  mw -> ctl [dir=both]; ctl -> win;
+  ctl -> eng [label="команды post()"]; eng -> ctl [label="снимки, события", style=dashed];
+  cam -> eng [label="последний кадр"]; eng -> det -> eye;
+  eye -> feat -> cal; mod -> cal; cal -> eng [label="GazeMapper", style=dashed];
+  eng -> flt; eng -> blk; eng -> dwl; eng -> saf; saf -> act -> be; mon -> act;
+  hk -> saf [label="аварийная остановка", color="#8C1C3A", fontcolor="#8C1C3A"];
+  eng -> rs [style=dashed]; prof -> ctl [style=dashed];
+}
