@@ -232,7 +232,7 @@ def main() -> int:
             from gazemouse.paths import research_dir
             sess = sorted(p for p in research_dir().iterdir() if p.is_dir())
             if sess:
-                dst = out.parent / "screenshot_session"
+                dst = ROOT / "benchmarks" / "results" / "gui_session_synthetic"
                 shutil.rmtree(dst, ignore_errors=True)
                 shutil.copytree(sess[-1], dst)
         app.quit()

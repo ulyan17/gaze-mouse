@@ -89,6 +89,69 @@ def test_router_dwell_confirm_and_rearm(app):
     w.close()
 
 
+def test_router_ignores_buttons_under_exclusive_window(app):
+    """Регрессия: пока открыт мастер или протокол, взгляд не нажимает кнопки главного окна под ним."""
+    from gazemouse.ui.widgets import ROUTER, DwellButton
+
+    base = QtWidgets.QWidget()
+    base.resize(400, 200)
+    hidden = DwellButton("Под окном", base, dwell_ms=200)
+    hidden.setGeometry(10, 10, 200, 80)
+    base.show()
+    top = QtWidgets.QWidget()
+    top.resize(400, 200)
+    own = DwellButton("Своя", top, dwell_ms=200)
+    own.setGeometry(220, 10, 150, 80)
+    hits = []
+    hidden.clicked.connect(lambda: hits.append("hidden"))
+    own.clicked.connect(lambda: hits.append("own"))
+    top.show()
+    ROUTER.push_exclusive(top)
+    pump(app, 0.2)
+    try:
+        c = QPointF(hidden.mapToGlobal(hidden.rect().center()))
+        t = 100.0
+        for _ in range(20):
+            ROUTER.update(c, t)
+            t += 0.033
+        assert not ROUTER.confirm(c)
+        pump(app, 0.2)
+        assert hits == []
+        ROUTER.update(QPointF(9000, 9000), t)
+        c2 = QPointF(own.mapToGlobal(own.rect().center()))
+        for _ in range(20):
+            ROUTER.update(c2, t)
+            t += 0.033
+        pump(app, 0.2)
+        assert hits == ["own"]
+    finally:
+        ROUTER.pop_exclusive(top)
+        top.close()
+    ROUTER.update(QPointF(9000, 9000), t)
+    for _ in range(20):                       # окно закрыто — кнопка снова доступна
+        ROUTER.update(c, t)
+        t += 0.033
+    pump(app, 0.2)
+    assert hits == ["own", "hidden"]
+    base.close()
+
+
+def test_protocol_window_intro_sets_no_target_and_single_instance(app, gui):
+    ctl, win = gui
+    pump(app, 1.0)
+    rp = win.pages["research"]
+    rp.run("blink")
+    pw = ctl.protocol_window
+    assert pw is not None
+    pump(app, 0.5)
+    assert ctl.engine.target is None and ctl.sim_point is None
+    rp.run("blink")                            # повторный запуск поверх открытого протокола игнорируется
+    assert ctl.protocol_window is pw
+    pw.close()
+    pump(app, 0.2)
+    assert ctl.protocol_window is None
+
+
 def test_keyboard_widget_editing_and_external(app, gui):
     from gazemouse.ui.pages.keyboard import KeyboardWidget
 

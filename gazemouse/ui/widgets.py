@@ -119,9 +119,30 @@ class GazeRouter:
         self._blocked = None          # элемент, который нужно покинуть перед повторной активацией
         self.on_activate = None       # обратный вызов (звук)
         self.point: QPointF | None = None
+        # Окна, перекрывающие остальной интерфейс (мастер калибровки, протокол, подтверждение).
+        # Пока такое окно открыто, взгляд активирует только его элементы: кнопки окон под ним
+        # не видны пользователю и не должны срабатывать от взгляда на это место экрана.
+        self._exclusive: list[weakref.ref] = []
 
     def register(self, w) -> None:
         self._targets.append(weakref.ref(w))
+
+    def push_exclusive(self, window) -> None:
+        self.pop_exclusive(window)
+        self._exclusive.append(weakref.ref(window))
+
+    def pop_exclusive(self, window) -> None:
+        self._exclusive = [r for r in self._exclusive if r() is not None and r() is not window]
+
+    def exclusive_window(self):
+        for r in reversed(self._exclusive):
+            w = r()
+            try:
+                if w is not None and w.isVisible():
+                    return w
+            except RuntimeError:
+                continue
+        return None
 
     def targets(self):
         out = []
@@ -136,9 +157,12 @@ class GazeRouter:
         return out
 
     def hit(self, pt: QPointF, always_only: bool = False):
+        top = self.exclusive_window()
         for w in reversed(self.targets()):
             try:
-                if not w.isVisible() or not w.isEnabled() or not w.window().isVisible():
+                if not w.isVisible() or not w.isEnabled() or not w.window().isVisible() or w.window().isMinimized():
+                    continue
+                if top is not None and w.window() is not top:
                     continue
                 if always_only and not w.gaze_always:
                     continue
@@ -432,6 +456,14 @@ class ConfirmDialog(QDialog):
         row.addWidget(b_yes)
         lay.addLayout(row)
         b_no.setDefault(True)
+
+    def showEvent(self, e):
+        ROUTER.push_exclusive(self)
+        super().showEvent(e)
+
+    def hideEvent(self, e):
+        ROUTER.pop_exclusive(self)
+        super().hideEvent(e)
 
 
 def confirm(parent, text: str, yes: str = "Да", no: str = "Нет") -> bool:

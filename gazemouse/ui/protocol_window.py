@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 from ..paths import research_dir
 from ..research.protocols import AccuracyConfig, AccuracyProtocol, BlinkProtocol, default_scenarios
 from ..safety import AppState
-from .widgets import DwellButton, draw_ring, label, qcolor
+from .widgets import ROUTER, DwellButton, draw_ring, label, qcolor
 
 
 def summarize_accuracy(r: dict) -> str:
@@ -87,6 +87,15 @@ class ProtocolWindow(QWidget):
         v.addWidget(self.title)
         v.addWidget(self.text)
         v.addStretch(1)
+        from .calibration_window import ErrorMap
+
+        self.map = ErrorMap()                      # карта ошибок после завершения протокола точности
+        self.map.setVisible(False)
+        v.addWidget(self.map, 6)
+        self.details = label("", "body")            # таблицы итогов протокола моргания
+        self.details.setTextFormat(Qt.RichText)
+        self.details.setVisible(False)
+        v.addWidget(self.details, 6)
         self.summary = label("", "h2")
         v.addWidget(self.summary)
         row = QHBoxLayout()
@@ -158,6 +167,8 @@ class ProtocolWindow(QWidget):
             if self.result is None:
                 self._finish()
             return
+        if p.phase == "intro":
+            return                                  # до запуска цель не задаётся и не журналируется
         if self.kind == "accuracy":
             tr = p.current()
             if e is not None and tr is not None:
@@ -233,10 +244,31 @@ class ProtocolWindow(QWidget):
                           ("\nИсточник данных синтетический — это проверка программы, а не результат испытаний."
                            if self.ctl.source_kind == "synthetic" else ""))
         self.summary.setText(summarize_accuracy(self.result) if self.kind == "accuracy" else summarize_blink(self.result))
+        if self.kind == "accuracy":
+            items = [{"target": it["target"], "pred": it.get("estimate"), "error": it.get("error")}
+                     for it in self.result.get("gaze_raw", {}).get("items", [])]
+            c = self.proto.cfg
+            self.map.set_data(items, c.screen, c.main_radius, [(x * c.screen[0], y * c.screen[1])
+                                                               for x, y in c.calibration_points])
+            self.map.setVisible(bool(items))
+        else:
+            self.details.setText(blink_tables_html(self.result))
+            self.details.setVisible(True)
         self.ctl.sounds.play("success")
         self.ctl.set_sim_target_global(None)
 
+    def showEvent(self, e):
+        ROUTER.push_exclusive(self)        # кнопки главного окна под протоколом недоступны для взгляда
+        super().showEvent(e)
+
+    def hideEvent(self, e):
+        ROUTER.pop_exclusive(self)
+        super().hideEvent(e)
+
     def closeEvent(self, e):
+        ROUTER.pop_exclusive(self)
+        if self.ctl.protocol_window is self:
+            self.ctl.protocol_window = None
         try:
             self.ctl.updated.disconnect(self._on_snapshot)
             self.ctl.engine_event.disconnect(self._on_event)
@@ -282,3 +314,34 @@ class ProtocolWindow(QWidget):
                 p.drawText(QRectF(c.x() - 500, c.y() + 100, 1000, 70), Qt.AlignCenter, "СЕЙЧАС: " + v.get("cue_text", ""))
             draw_ring(p, c, 100, v.get("progress", 0), qcolor("accent"), 6)
         p.end()
+
+
+ACTION_RU = {"left_click": "левый клик", "right_click": "правый клик", "double_click": "двойной клик",
+             "toggle_pause": "пауза", "confirm": "подтверждение", "none": "нет действия", None: "—"}
+
+
+def blink_tables_html(res: dict) -> str:
+    """Матрица ошибок и итоги по сценариям протокола моргания (HTML для QLabel)."""
+    conf = res.get("confusion") or {}
+    cols = ["left_click", "right_click", "double_click", "toggle_pause", "none"]
+    cell = "padding:4px 14px; border:1px solid #8a8f98;"
+    h = ["<p><b>Матрица ошибок</b> (строка — ожидаемый жест, столбец — распознанное действие)</p>",
+         f"<table style='border-collapse:collapse'><tr><th style='{cell}'>ожидалось \\ распознано</th>"]
+    h += [f"<th style='{cell}'>{ACTION_RU[c]}</th>" for c in cols] + ["</tr>"]
+    for exp, row in conf.items():
+        h.append(f"<tr><td style='{cell}'>{ACTION_RU.get(exp, exp)}</td>")
+        h += [f"<td style='{cell}' align='center'>{row.get(c, 0)}</td>" for c in cols] + ["</tr>"]
+    h.append("</table>")
+    cues, events = res.get("cues") or [], res.get("events") or []
+    h += ["<p><b>По сценариям</b></p>", f"<table style='border-collapse:collapse'><tr>"
+          f"<th style='{cell}'>сценарий</th><th style='{cell}'>длительность, с</th><th style='{cell}'>сигналов</th>"
+          f"<th style='{cell}'>распознано верно</th><th style='{cell}'>лишних действий</th></tr>"]
+    for sc in res.get("scenarios") or []:
+        k = sc.get("key")
+        ok = sum(1 for c in cues if c.get("scenario") == k and c.get("detected") == c.get("expected"))
+        extra = sum(1 for e in events if e.get("scenario") == k and not e.get("matched"))
+        h.append(f"<tr><td style='{cell}'>{sc.get('title', k)}</td><td style='{cell}' align='center'>{sc.get('duration_s', 0):.0f}</td>"
+                 f"<td style='{cell}' align='center'>{sc.get('n_cues', 0)}</td><td style='{cell}' align='center'>{ok}</td>"
+                 f"<td style='{cell}' align='center'>{extra}</td></tr>")
+    h.append("</table>")
+    return "".join(h)

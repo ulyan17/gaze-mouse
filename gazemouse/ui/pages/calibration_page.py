@@ -88,6 +88,8 @@ class CalibrationPage(QWidget):
             self.map.set_data([], (self.ctl.monitor.width, self.ctl.monitor.height), 60)
 
     def start(self, blink_only: bool = False) -> None:
+        if self.ctl.calibration_window is not None or self.ctl.protocol_window is not None:
+            return
         if self.ctl.engine is None:
             self.ctl.message.emit(self.ctl.error or "Камера не подключена")
             return

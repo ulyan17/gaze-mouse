@@ -155,6 +155,8 @@ class ResearchPage(QWidget):
             self.refresh()
 
     def run(self, kind: str) -> None:
+        if self.ctl.protocol_window is not None or self.ctl.calibration_window is not None:
+            return                                   # второй протокол поверх открытого не запускается
         if self.ctl.engine is None:
             self.ctl.message.emit(self.ctl.error or "Камера не подключена")
             return

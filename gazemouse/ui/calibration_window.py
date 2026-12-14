@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
 from ..gaze.calibration import CalibrationSession
 from ..gestures.blink_calibration import BlinkCalibration
-from .widgets import DwellButton, draw_gaze_cursor, draw_ring, label, pal, qcolor
+from .widgets import ROUTER, DwellButton, draw_gaze_cursor, draw_ring, label, pal, qcolor
 
 
 class ErrorMap(QWidget):
@@ -233,12 +233,21 @@ class CalibrationWindow(QWidget):
             self.ctl.engine.blink_calibration = None
         self.close()
 
+    def showEvent(self, e):
+        ROUTER.push_exclusive(self)        # кнопки главного окна под мастером недоступны для взгляда
+        super().showEvent(e)
+
+    def hideEvent(self, e):
+        ROUTER.pop_exclusive(self)
+        super().hideEvent(e)
+
     def closeEvent(self, e):
         try:
             self.ctl.updated.disconnect(self._on_snapshot)
             self.ctl.engine_event.disconnect(self._on_event)
         except (RuntimeError, TypeError):
             pass
+        ROUTER.pop_exclusive(self)
         self.ctl.calibration_window = None
         super().closeEvent(e)
 
